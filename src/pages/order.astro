@@ -5,14 +5,14 @@ import { PRICE_PREORDER, PRICE_PRINT, PRICE_DIGITAL, CHECKOUT_OPEN, CONTACT_EMAI
 
 const DESCRIPTION = CHECKOUT_OPEN
   ? `Pre-order Knowware: ${PRICE_PREORDER} before the solstice.`
-  : `Pre-orders for Knowware (${PRICE_PREORDER}, print and digital, ships December 21, 2026) are not open yet. Leave an email and we will write to you once, when they open.`;
+  : `Pre-orders for Knowware (${PRICE_PREORDER}, print and digital, ships December 21, 2026) are not open yet. Leave an email and we will write to you the day they open.`;
 ---
 <Base title="Pre-order" description={DESCRIPTION}>
   <section class="kw-section" aria-labelledby="order-h">
     <p class="kw-label">Pre-order</p>
     <h1 class="kw-h2" id="order-h">Pre-orders open soon.</h1>
     <p class="kw-body">
-      Knowware ships on the solstice: December 21, 2026. The pre-order is not open yet, so there is nothing to buy today. Leave your email and we will write to you once, the day it opens.
+      Knowware ships on the solstice: December 21, 2026. The pre-order is not open yet, so there is nothing to buy today. Leave your email and we will write to you once, the day it opens.*
     </p>
   </section>
 
@@ -32,7 +32,8 @@ const DESCRIPTION = CHECKOUT_OPEN
         <input type="text" id="wl-company" name="company" tabindex="-1" autocomplete="off" />
       </div>
       <button type="submit" class="kw-btn kw-btn--filled" id="wl-submit">Tell me when it opens →</button>
-      <p class="wl-fine" id="wl-fine">One email, the day pre-orders open. Nothing else, and nothing shared. To be removed, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      <p class="wl-fine" id="wl-fine">One email, the day pre-orders open.* Nothing else, and nothing shared. To be removed, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      <p class="wl-fine">*Not counting the confirmation you get when you join.</p>
     </form>
     <p class="wl-live" id="wl-status" role="status" aria-live="polite"></p>
   </section>
@@ -95,7 +96,7 @@ const DESCRIPTION = CHECKOUT_OPEN
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           form.hidden = true;
-          status.textContent = "You're on the list. We will write to you once, the day pre-orders open.";
+          status.textContent = "You're on the list. A confirmation is on its way; after that, one email, the day pre-orders open.";
           status.tabIndex = -1;
           status.focus();
           return;

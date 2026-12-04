@@ -9,7 +9,7 @@ import {
   rateLimited, readCookie, readJson, sha256,
 } from '../../lib/server/guard.js';
 import { CONTACT_EMAIL } from '../../lib/site-facts.mjs';
-import { logResend } from '../../lib/server/resend.js';
+import { logResend, notifyAuthor } from '../../lib/server/resend.js';
 import { ensureSubscriberShape, readerIdFromToken } from '../../lib/server/share.js';
 
 const ACCESS_TTL_S = 60 * 60 * 24 * 400;
@@ -163,7 +163,11 @@ async function handlePost({ request, env }) {
     const link = `${new URL(request.url).origin}/api/reader?t=${linkToken}&next=${encodeURIComponent(next)}`;
     welcome = sendWelcome(env, email, link, chapter);
   }
-  await Promise.all([welcome, updates ? addToAudience(env, email) : null]);
+  const notify = existing ? null : notifyAuthor(env, {
+    subject: `[knowware] new reader: ${email}`,
+    lines: ['Someone signed up to read.', `Email: ${email}`, `First chapter: ${chapter}`, `Updates opt-in: ${updates ? 'yes' : 'no'}`, `At: ${now}`],
+  });
+  await Promise.all([welcome, notify, updates ? addToAudience(env, email) : null]);
 
   if (isForm) return redirect(`${next}#continue`, accessCookies(token), 303);
   return json({ ok: true, next }, 200, { 'Set-Cookie': accessCookies(token) });

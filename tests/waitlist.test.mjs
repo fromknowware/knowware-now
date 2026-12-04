@@ -38,3 +38,36 @@ test('the export lists addresses and the CSV neutralises spreadsheet formulas', 
   assert.match(csv, /"'\+x@example.com"/);
   assert.equal(csv.includes(',"=cmd'), false);
 });
+
+async function captureSends(run) {
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => { sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); };
+  try { await run(); } finally { globalThis.fetch = realFetch; }
+  return sent;
+}
+
+test('a new sign-up notifies the author once; a repeat sign-up sends nothing', async () => {
+  const env = { CLAIMS: fakeKV(), RESEND_API_KEY: 'test' };
+  const sent = await captureSends(async () => {
+    await addToWaitlist(env, 'new@example.com');
+    await addToWaitlist(env, 'new@example.com');
+  });
+  const toAuthor = sent.filter((b) => b.to[0] === 'someone@knowware.vc');
+  assert.equal(toAuthor.length, 1);
+  assert.match(toAuthor[0].subject, /new@example\.com/);
+  assert.equal(sent.filter((b) => b.to[0] === 'new@example.com').length, 1);
+});
+
+test('AUTHOR_NOTIFY_TO overrides the notification recipient', async () => {
+  const env = { CLAIMS: fakeKV(), RESEND_API_KEY: 'test', AUTHOR_NOTIFY_TO: 'me@example.org' };
+  const sent = await captureSends(() => addToWaitlist(env, 'a@example.com'));
+  assert.equal(sent.some((b) => b.to[0] === 'me@example.org'), true);
+  assert.equal(sent.some((b) => b.to[0] === 'someone@knowware.vc'), false);
+});
+
+test('without a Resend key a sign-up still succeeds and sends nothing', async () => {
+  const env = { CLAIMS: fakeKV() };
+  const sent = await captureSends(async () => { assert.equal((await addToWaitlist(env, 'a@example.com')).created, true); });
+  assert.equal(sent.length, 0);
+});
