@@ -3,6 +3,101 @@
     {
       "label": "1.1",
       "src": "/figures/01/01-facebook-three-body.svg",
+      "graph": {
+        "title": "Facebook three-body system",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Human Behavior",
+            "description": "User emotion, attention, posting",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Algorithmic Curation",
+            "description": "News Feed ranker",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Emergent Contagion",
+            "description": "Collective emotional propagation",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Wisdom",
+            "description": "Missing third element: norms",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Reactions train the ranker",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Curated feed amplifies emotion",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Behavior seeds contagion",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Algorithm amplifies contagion",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Wisdom would dampen pure-engagement",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Wisdom would dampen runaway contagion",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Engagement spiral",
+            "nodes": [
+              "n1",
+              "n2"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 703,
       "height": 610,
       "title": "Facebook three-body system",
@@ -13,6 +108,82 @@
     {
       "label": "1.2",
       "src": "/figures/01/04-mars-orbiter-coordination-gap.svg",
+      "graph": {
+        "title": "Mars Climate Orbiter coordination gap",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Navigation Team",
+            "description": "Used metric (newtons)",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Ground Software Team",
+            "description": "Used imperial (pounds-force)",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Thrust Calculation",
+            "description": "Combined input → burn command",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Mission Outcome",
+            "description": "Orbit insertion, trajectory",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Unit Translation",
+            "description": "Missing coordination interface",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Metric nav input",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Imperial SW input",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Mismatched units → wrong altitude",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Would have normalized inputs (absent)",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 724,
       "height": 649,
       "title": "Mars Climate Orbiter coordination gap",
@@ -23,6 +194,97 @@
     {
       "label": "1.3",
       "src": "/figures/01/05-2008-systemic-correlation.svg",
+      "graph": {
+        "title": "2008 Crisis: hidden systemic correlation",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Individual Risk Models",
+            "description": "Per-asset / per-portfolio models",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Diversification",
+            "description": "Spread across assets",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Model Convergence",
+            "description": "Everyone uses similar models",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Hidden Correlation",
+            "description": "Unmodeled systemic linkages",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Cascade Collapse",
+            "description": "Global financial breakdown",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Systemic Monitoring",
+            "description": "Coordination layer that didn't exist",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Models prescribe diversification",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Shared best-practice converges",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Same models → same blind spots",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Hidden correlation triggers cascade",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Monitoring would reveal correlation early",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 723,
       "height": 610,
       "title": "2008 Crisis: hidden systemic correlation",
@@ -33,6 +295,97 @@
     {
       "label": "1.4",
       "src": "/figures/01/06-737max-mcas-human-machine.svg",
+      "graph": {
+        "title": "737 MAX MCAS three-body failure",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "MCAS Software",
+            "description": "Auto nose-down system, single sensor",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Sensor Failure",
+            "description": "AoA sensor malfunction",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Operational Stress",
+            "description": "Takeoff, high workload",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Pilot Override",
+            "description": "Pilot's ability to counteract",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Crash Risk",
+            "description": "Catastrophic outcome",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Pilot Awareness",
+            "description": "Knowledge MCAS exists + how to disable",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n2",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Bad sensor activates MCAS spuriously",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Repeated nose-down → loss of control",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Stress reduces effective override",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Override reduces crash risk",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Awareness enables override",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 711,
       "height": 610,
       "title": "737 MAX MCAS three-body failure",
@@ -43,6 +396,85 @@
     {
       "label": "1.5",
       "src": "/figures/01/07-hardware-software-knowware.svg",
+      "graph": {
+        "title": "Hardware ↔ Software ↔ Knowware",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Hardware",
+            "description": "Physical computation: chips, networks",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Software",
+            "description": "Logical frameworks: code, protocols",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Knowware",
+            "description": "Adaptive intelligence: learning, context",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Emergent Intelligence",
+            "description": "System-level capability",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Hardware substrate enables emergence",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Software orchestrates it",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Knowware adapts it",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Emergent behavior becomes new knowware",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Knowware learning loop",
+            "nodes": [
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "Hardware ↔ Software ↔ Knowware",
@@ -53,6 +485,87 @@
     {
       "label": "1.6",
       "src": "/figures/01/10-universal-coordination-pattern.svg",
+      "graph": {
+        "title": "Universal coordination pattern",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Identify Bodies",
+            "description": "Name the interacting elements",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Design Space",
+            "description": "Build coordination protocols",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Enable Emergence",
+            "description": "Allow novel capabilities to arise",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Adapt",
+            "description": "Refine coordination from feedback",
+            "category": "feedback",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Naming bodies enables design",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Designed space invites emergence",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Emergence surfaces what to adapt",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Adaptation refines body identification",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Coordination learning cycle",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "Universal coordination pattern",
@@ -63,6 +576,90 @@
     {
       "label": "1.7",
       "src": "/figures/01/12-governance-gap.svg",
+      "graph": {
+        "title": "Meta-crisis: capability outruns governance",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Capability Growth",
+            "description": "Exponential: AI, climate, pandemics, weapons",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Governance Capacity",
+            "description": "Evolves linearly",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Architecture",
+            "description": "Systems built to govern exponential technology",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Civilizational Risk",
+            "description": "Existential risk from uncoordinated capability",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Catastrophe Corridor",
+            "description": "The gap between what technology can do and what coordination can govern",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Faster capability widens the gap",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Governance narrows the gap",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "The gap is where catastrophe happens",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Coordination architecture lifts governance capacity",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "and reduces civilizational risk",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": []
+      },
       "width": 624,
       "height": 601,
       "title": "Meta-crisis: capability outruns governance",
@@ -73,6 +670,109 @@
     {
       "label": "1.8",
       "src": "/figures/01/11-multipolar-trap.svg",
+      "graph": {
+        "title": "Multipolar trap: capability race without coordination",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Competitive Pressure",
+            "description": "Fear that a rival will deploy, regulate or capture the market first",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Locally Rational Choice",
+            "description": "Each actor skips safety or governance to keep pace",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Catastrophe Corridor",
+            "description": "Gap between exponential capability and linear governance",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Capability Race",
+            "description": "Capabilities advancing as fast as incentives push them",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Coordination Architecture",
+            "description": "Systems that make cooperation the rational choice for every actor",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Pressure makes defecting from safety the rational local move",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Every local choice speeds up the race",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "A faster race raises everyone else's pressure",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Capability outruns safety, governance and coordination",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "A coordination architecture removes the incentive to defect",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "It would keep capability inside what governance can handle",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Multipolar trap",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 755,
       "height": 649,
       "title": "Multipolar trap: capability race without coordination",
@@ -83,6 +783,106 @@
     {
       "label": "1.9",
       "src": "/figures/01/13-three-attractors.svg",
+      "graph": {
+        "title": "Three attractors: chaos, lock-in, coordination",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Capability Race",
+            "description": "Arms race in exponential technology",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Multipolar Chaos",
+            "description": "Race produces civilisation-scale harm",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Architecture",
+            "description": "Governs the technology, keeps agency and diversity",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Civilizational Outcome",
+            "description": "Flourishing or catastrophe",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Totalitarian Lock-in",
+            "description": "One actor wins and controls permanently",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Everyone racing produces chaos",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "One winner produces lock-in",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Chaos is catastrophic",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Lock-in is catastrophic",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Coordination prevents the multipolar trap",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "and prevents concentration of control",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Coordination is the third attractor",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": []
+      },
       "width": 624,
       "height": 601,
       "title": "Three attractors: chaos, lock-in, coordination",
@@ -95,6 +895,104 @@
     {
       "label": "2.1",
       "src": "/figures/02/01-netflix-recommendation-loop.svg",
+      "graph": {
+        "title": "Netflix content-coordination loop",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Viewing Data",
+            "description": "Watch history, dwell time, completion signals",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Ranking Algorithm",
+            "description": "Personalized recommendation engine",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Content Production",
+            "description": "Greenlighting and commissioning decisions",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "User Engagement",
+            "description": "Emergent personalization + retention",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Data trains the ranker",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Better recommendations → more engagement",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Engagement generates new viewing data",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Aggregate data reveals content demand",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "New content expands engagement surface",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Engagement-data spiral",
+            "nodes": [
+              "n1",
+              "n2",
+              "n4"
+            ],
+            "minus_count": 0
+          },
+          {
+            "type": "reinforcing",
+            "label": "R2 — Content-demand learning",
+            "nodes": [
+              "n1",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "Netflix content-coordination loop",
@@ -105,6 +1003,90 @@
     {
       "label": "2.2",
       "src": "/figures/02/02-pearl-ladder-causation.svg",
+      "graph": {
+        "title": "Pearl's Ladder of Causation",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Observation",
+            "description": "Association: data and patterns (rung 1, seeing)",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Intervention",
+            "description": "Causal manipulation: \"what if I do X?\" (rung 2)",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Counterfactual",
+            "description": "Reasoning about alternatives: \"what if I had done X instead?\" (rung 3)",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Imagination",
+            "description": "Capacity to construct and evaluate hypothetical worlds",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Causal Context",
+            "description": "The causal model of mechanisms that current AI lacks",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Interventions build on observed patterns",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Counterfactuals build on interventional knowledge",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Counterfactuals also need imagined alternatives",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Intervention requires a causal model of mechanisms",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Counterfactuals require the same causal model",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 722,
       "height": 649,
       "title": "Pearl's Ladder of Causation",
@@ -115,6 +1097,90 @@
     {
       "label": "2.3",
       "src": "/figures/02/07-shannon-channel-coordination.svg",
+      "graph": {
+        "title": "Shannon: sender, channel, receiver",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Sender Encoding",
+            "description": "Encoding chosen for this channel",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Channel Noise",
+            "description": "Bandwidth and noise: the channel's statistical personality",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Reliable Communication",
+            "description": "Perfect below channel capacity, destroyed above it",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Receiver Decoding",
+            "description": "Decoding chosen for this channel",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Structured Redundancy",
+            "description": "Error-correcting codes shaped to the noise",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Sender adds redundancy",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Receiver uses it to reconstruct",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Redundancy is shaped to the channel's noise characteristics",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Noise destroys information",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Redundancy lets sender and receiver coordinate through damage",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": []
+      },
       "width": 624,
       "height": 601,
       "title": "Shannon: sender, channel, receiver",
@@ -125,6 +1191,97 @@
     {
       "label": "2.4",
       "src": "/figures/02/06-oculus-timing-coordination.svg",
+      "graph": {
+        "title": "Oculus VR: timing coordination, not specs",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Display Latency",
+            "description": "Delay between rendering and what the screen shows",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Head Tracking Lag",
+            "description": "Delay in following the user's head movement",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Sensory Conflict",
+            "description": "Visual information out of sync with head movement",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Rendering Time",
+            "description": "Time to generate each new frame",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Motion Sickness",
+            "description": "Nausea that stopped early VR from working",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Timing Coordination",
+            "description": "Display, tracking and rendering tuned together",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Late pixels contradict the inner ear",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Lagging tracking contradicts head movement",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Slow frames contradict head movement",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Sensory conflict produces nausea",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Coordinated timing reduces latency to imperceptible levels",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 721,
       "height": 610,
       "title": "Oculus VR: timing coordination, not specs",
@@ -135,6 +1292,108 @@
     {
       "label": "2.5",
       "src": "/figures/02/05-hft-market-coordination.svg",
+      "graph": {
+        "title": "HFT market-making coordination",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Information Flow",
+            "description": "News, order flow, sentiment",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Price Discovery",
+            "description": "Real-time fair-value estimate",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Liquidity Provision",
+            "description": "Bids and asks placed against inventory, capital and risk limits",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Inventory Risk",
+            "description": "Exposure from filled orders",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Market-Making Profit",
+            "description": "Spread capture minus losses",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "New information updates fair value",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Fair value sets quote placement",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Quotes capture spread when filled",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Fills accumulate inventory",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Inventory pulls quotes defensively",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Adverse moves on inventory erode PnL",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Inventory risk control",
+            "nodes": [
+              "n3",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 631,
       "height": 601,
       "title": "HFT market-making coordination",
@@ -147,6 +1406,119 @@
     {
       "label": "3.1",
       "src": "/figures/03/01-iaac-learning-building.svg",
+      "graph": {
+        "title": "IAAC learning building three-body",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Environmental Sensors",
+            "description": "Temperature, CO2, light, humidity, sound",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "AI Learning System",
+            "description": "Reinforcement learner coordinating inputs",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Occupant Behavior",
+            "description": "Movement, calendars, implicit feedback",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Adaptive Comfort",
+            "description": "Pre-emptive HVAC, lighting, energy use",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Coordination Policy",
+            "description": "Learned patterns reinforced by outcomes",
+            "category": "feedback",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Sensor stream feeds the learner",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Occupancy and feedback shape inference",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Predictive coordination drives comfort",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Comfort outcomes evaluate the policy",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Successful patterns reinforced in the learner",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Comfort changes how occupants use the space",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Meta-learning loop",
+            "nodes": [
+              "n2",
+              "n4",
+              "n5"
+            ],
+            "minus_count": 0
+          },
+          {
+            "type": "reinforcing",
+            "label": "R2 — Occupant adaptation",
+            "nodes": [
+              "n2",
+              "n4",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 626,
       "height": 601,
       "title": "IAAC learning building three-body",
@@ -157,6 +1529,109 @@
     {
       "label": "3.2",
       "src": "/figures/03/07-mcgilchrist-three-part-loop.svg",
+      "graph": {
+        "title": "McGilchrist: the loop that checks the map",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Direct Experience",
+            "description": "Right hemisphere: the whole, the context, the living world",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Reality Check",
+            "description": "Representation returned and compared with the territory",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Confident Confabulation",
+            "description": "Fluent, certain output that has drifted from truth",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Abstract Representation",
+            "description": "Left hemisphere: categorise, manipulate, communicate",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Contextual Sensitivity",
+            "description": "Broad, embodied attention that AI lacks",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Experience is re-presented in a usable form",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "The product must be checked against reality",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Reintegration feeds back into experience",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Unchecked models become confident fabrication",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "The check catches drift",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "AI has no right hemisphere to perform the check",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Experience-representation-reintegration",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 751,
       "height": 649,
       "title": "McGilchrist: the loop that checks the map",
@@ -167,6 +1642,100 @@
     {
       "label": "3.3",
       "src": "/figures/03/02-constitutional-ai-rlaif.svg",
+      "graph": {
+        "title": "Constitutional AI self-critique loop",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Capability",
+            "description": "What the model can do",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Human Values",
+            "description": "What the model should do: helpful, harmless, honest",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Constitutional Framework",
+            "description": "Principles that coordinate capability with values",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Critique Signal",
+            "description": "Gap between a response and the principles (RLAIF)",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Aligned Response",
+            "description": "Response revised until it fits the principles",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "A more capable model produces better responses",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Values are written into the constitution",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "The framework defines what the model critiques against",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "The more aligned the response, the smaller the critique signal",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "The critique drives revision of the response",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Self-critique correction",
+            "nodes": [
+              "n5",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Constitutional AI self-critique loop",
@@ -177,6 +1746,101 @@
     {
       "label": "3.4",
       "src": "/figures/03/03-jepa-coordination.svg",
+      "graph": {
+        "title": "JEPA self-supervised coordination",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Past Context",
+            "description": "Frames, tokens, or state before the mask",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Future Context",
+            "description": "Frames or state after the mask",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Abstract Embedding",
+            "description": "Latent representation of the scene",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Prediction Task",
+            "description": "Infer masked-region embedding",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Coordination Pattern",
+            "description": "Learned world-model structure",
+            "category": "feedback",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Past encoded into representation",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Future encoded into representation",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Embedding drives prediction",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Prediction error refines structure",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Structure improves future embeddings",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Representation learning",
+            "nodes": [
+              "n3",
+              "n4",
+              "n5"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 626,
       "height": 601,
       "title": "JEPA self-supervised coordination",
@@ -197,6 +1861,90 @@
     {
       "label": "3.6",
       "src": "/figures/03/05-alphafold-coordination.svg",
+      "graph": {
+        "title": "AlphaFold three-body folding",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Amino Acid Sequence",
+            "description": "Primary structure input",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Evolutionary Signal",
+            "description": "Multiple sequence alignments, co-variation",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Physical Constraints",
+            "description": "Bond angles, steric limits, chemistry",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Attention Architecture",
+            "description": "Pair and triangle attention over residues",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Predicted Structure",
+            "description": "Accurate 3D coordinates",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Sequence queries the MSA database",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Sequence tokens feed the attention stack",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Co-variation constrains residue pairs",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Physical priors shape the loss",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Attention outputs resolve 3D structure",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": []
+      },
       "width": 627,
       "height": 601,
       "title": "AlphaFold three-body folding",
@@ -207,6 +1955,105 @@
     {
       "label": "3.7",
       "src": "/figures/03/06-two-body-brittleness.svg",
+      "graph": {
+        "title": "Two-body brittleness failure mode",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Fixed Rules",
+            "description": "Policy, program, model, or ruleset",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Input Data",
+            "description": "Cases, sensor readings, training examples",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "System Output",
+            "description": "Diagnosis, action, prediction, decision",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Novel Conditions",
+            "description": "Distribution shift, edge cases, new context",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Missing Third Body",
+            "description": "Absent context / feedback / meta-learner",
+            "category": "latent",
+            "is_latent": true
+          },
+          {
+            "id": "n6",
+            "label": "Brittleness",
+            "description": "Failure, misgeneralization, red tape",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Rules applied to data produce output",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Data drives the output",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n6",
+            "polarity": "positive",
+            "description": "Novelty exposes gaps the system can't handle",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n6",
+            "polarity": "positive",
+            "description": "Rigid output fails under novelty",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "negative",
+            "description": "A third body would loosen rigid rules",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n6",
+            "polarity": "negative",
+            "description": "A third body would absorb novelty before failure",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 717,
       "height": 610,
       "title": "Two-body brittleness failure mode",
@@ -217,6 +2064,90 @@
     {
       "label": "3.8",
       "src": "/figures/03/08-kurzweil-singularity-merger.svg",
+      "graph": {
+        "title": "Kurzweil: transcendence through coordination",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Biological Intelligence",
+            "description": "Consciousness, creativity, values",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Artificial Intelligence",
+            "description": "Scale, speed, memory, logical consistency",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Neural Integration",
+            "description": "Interfaces enabling seamless coordination",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Transcendence",
+            "description": "Capability expanded while consciousness, values and identity are preserved",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Coordination Architecture",
+            "description": "Equitable access and alignment built into the merger",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Biological intelligence supplies the consciousness and values to be integrated",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Artificial intelligence supplies scale and speed",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Seamless coordination turns two kinds of intelligence into one expanded capability",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Constitutional coordination architectures keep the integration aligned",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "and make transcendence serve human flourishing",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 764,
       "height": 649,
       "title": "Kurzweil: transcendence through coordination",
@@ -229,6 +2160,94 @@
     {
       "label": "4.1",
       "src": "/figures/04/01-bogota-urban-coordination.svg",
+      "graph": {
+        "title": "Bogotá three-body urban coordination",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Political Vision",
+            "description": "Equity-first mayoral mandate and will to confront car lobbies",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Public Infrastructure",
+            "description": "TransMilenio BRT, bike lanes, parks, libraries, pedestrian space",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Citizen Behavior",
+            "description": "Transit use, cycling, public space occupation, Ciclovía",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Urban Emergence",
+            "description": "Homicide drop, commute gains, civic dignity, city 'soul'",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Vision funds and authorizes infrastructure build",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Quality public space invites transit and pedestrian use",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Visible adoption renews political mandate",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Infrastructure directly enables safer, faster movement",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Reclaimed public life drives safety and cohesion",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Vision-infrastructure-behavior flywheel",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 659,
       "height": 649,
       "title": "Bogotá three-body urban coordination",
@@ -239,6 +2258,101 @@
     {
       "label": "4.2",
       "src": "/figures/04/07-sidewalk-labs-death-spiral.svg",
+      "graph": {
+        "title": "Sidewalk Labs: coordination death spiral",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Public Fear",
+            "description": "Fear that spreads at internet speed",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Body Retreat",
+            "description": "One of government, private sector or civil society pulls back",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Project Collapse",
+            "description": "Quayside, 2020",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Civic Trust",
+            "description": "Trust that builds only at relationship speed",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Turbulence-Proof Design",
+            "description": "Coordination designed to survive politics, fear and time",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Fear prompts a body to retreat",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Retreat erodes trust among the remaining bodies",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "negative",
+            "description": "Lost trust leaves more fear",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Each retreat pushes the project closer to collapse",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Architecture built for turbulence absorbs retreat",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Coordination death spiral",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 2
+          }
+        ]
+      },
       "width": 750,
       "height": 649,
       "title": "Sidewalk Labs: coordination death spiral",
@@ -249,6 +2363,109 @@
     {
       "label": "4.3",
       "src": "/figures/04/02-copenhagen-wheel-coordination.svg",
+      "graph": {
+        "title": "Copenhagen Wheel rider-terrain-motor coordination",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Rider Effort",
+            "description": "Pedaling torque, heart rate, intent",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Terrain Context",
+            "description": "Gradient, wind, route, environmental sensors",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Controller Policy",
+            "description": "On-wheel algorithm coordinating assistance level",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Motor Assistance",
+            "description": "Torque delivered back to the wheel",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Ride Experience",
+            "description": "Symbiotic, adaptive augmentation of the rider",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Effort signals feed the controller",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Terrain data feeds the controller",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Policy sets motor output",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "negative",
+            "description": "Assistance reduces required rider effort",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Assistance shapes perceived ride",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Rider engagement shapes experience directly",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Effort-assistance equilibrium",
+            "nodes": [
+              "n1",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Copenhagen Wheel rider-terrain-motor coordination",
@@ -259,6 +2476,105 @@
     {
       "label": "4.4",
       "src": "/figures/04/03-medical-ai-three-body.svg",
+      "graph": {
+        "title": "Medical AI three-body diagnosis",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Pattern Recognition",
+            "description": "Retinal image classifier, 95% accurate in isolation",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Clinical Expertise",
+            "description": "Physician judgment, trust, contextual reading",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Patient Context",
+            "description": "Symptoms, history, anxiety, false-positive cost",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Workflow Integration",
+            "description": "EHR embedding, triage, reimbursement model",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Diagnostic Outcome",
+            "description": "Accurate, trusted, actionable care decision",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Coordination Wisdom",
+            "description": "Shared decision norms, liability frame, trust",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "AI output enters workflow",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Clinician interprets and overrides within workflow",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Patient context enters the decision",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Integrated workflow drives outcome",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Wisdom shapes how integration actually works",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n6",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Wisdom shapes what 'good outcome' means",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 725,
       "height": 610,
       "title": "Medical AI three-body diagnosis",
@@ -269,6 +2585,100 @@
     {
       "label": "4.5",
       "src": "/figures/04/05-adaptive-markets-2008-collapse.svg",
+      "graph": {
+        "title": "Adaptive Markets and the 2008 coordination failure",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Rational Models",
+            "description": "Statistical models, AAA ratings, diversification logic",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Opaque Instruments",
+            "description": "CDOs and MBS whose risk almost nobody understood",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Behavioral Herding",
+            "description": "Fear of missing out, overconfidence, \"prices never fall\"",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Failure",
+            "description": "Systemic collapse after Lehman",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Market Structure",
+            "description": "Fragmented regulation, shadow banking, interconnection",
+            "category": "driver",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Rational models engineered complex, opaque instruments",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Herding drove adoption and mispricing of the instruments",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "AAA ratings and apparent returns legitimised more herding",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Opaque, correlated exposure turned a housing shock into a systemic one",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Weak, interconnected structure amplified the shock",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Herding-instrument bubble",
+            "nodes": [
+              "n3",
+              "n2"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Adaptive Markets and the 2008 coordination failure",
@@ -279,6 +2689,101 @@
     {
       "label": "4.6",
       "src": "/figures/04/06-pni-healing-coordination.svg",
+      "graph": {
+        "title": "Psychoneuroimmunology healing three-body",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Physical Treatment",
+            "description": "Surgery, medication, therapy",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Durable Healing",
+            "description": "Lasting recovery rather than absence of symptoms",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Emotional Healing",
+            "description": "Trauma processed, stress reduced",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Immune Function",
+            "description": "Immune regulation affected by stress hormones and meaning",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Spiritual Transformation",
+            "description": "Meaning, purpose, resilience",
+            "category": "driver",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Treatment works better in a body that can heal",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "A robust immune system supports lasting recovery",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Less chronic stress means less immune suppression",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Meaning and purpose reduce stress and boost immunity",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "A body less burdened by illness allows deeper psychological work",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Virtuous healing cycle",
+            "nodes": [
+              "n4",
+              "n3",
+              "n2"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 635,
       "height": 601,
       "title": "Psychoneuroimmunology healing three-body",
@@ -291,6 +2796,110 @@
     {
       "label": "5.1",
       "src": "/figures/05/01-neural-interface-coupling.svg",
+      "graph": {
+        "title": "Neural interface three-body coupling",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Neural Intent",
+            "description": "Brain firing patterns encoding goals",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Interface Decoding",
+            "description": "Electrode + ML translation layer",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Device Action",
+            "description": "Cursor, robot arm, smart home effector",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Learning",
+            "description": "Mutual adaptation: brain↔AI calibration",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Body Schema",
+            "description": "Brain's self-representation of the hybrid",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Intent drives decoding input",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Decoded signal actuates device",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Success/failure feedback trains coordination",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Brain adapts to produce cleaner intent",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "AI retrains on user-specific patterns",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Expanded schema sharpens intent production",
+            "has_delay": true,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Mutual adaptation",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 718,
       "height": 649,
       "title": "Neural interface three-body coupling",
@@ -301,6 +2910,75 @@
     {
       "label": "5.2",
       "src": "/figures/05/02-binary-deployment-failure.svg",
+      "graph": {
+        "title": "Binary AI deployment failure mode",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Capability",
+            "description": "Model accuracy, speed, scale",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "User Task",
+            "description": "The explicit job the tool is built for",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Deployment Outcome",
+            "description": "Adoption, sustained use, real value",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Context",
+            "description": "Daily life, workflow, culture, environment",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Better AI helps — up to a point",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Clear task improves outcome",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Context shapes what capability actually matters",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Context determines whether adoption sticks",
+            "has_delay": true,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 706,
       "height": 610,
       "title": "Binary AI deployment failure mode",
@@ -311,6 +2989,110 @@
     {
       "label": "5.3",
       "src": "/figures/05/04-virtue-ethics-moderation.svg",
+      "graph": {
+        "title": "Content moderation: AI, judgment, community",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Detection",
+            "description": "Pattern recognition, scale, consistency",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Human Judgment",
+            "description": "Contextual, empathetic, nuanced review",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Community Context",
+            "description": "Norms, culture, ground truth of harm",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Ethical Outcome",
+            "description": "Moderation that serves user flourishing",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Shared Feedback",
+            "description": "Outcomes retrain AI + guidelines",
+            "category": "feedback",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "AI flags content for human review",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Moderators judge in context",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Community norms inform human judgment",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Community outcomes become feedback",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "negative",
+            "description": "Outcome feedback corrects AI detection (retraining)",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Outcome feedback updates human guidelines",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Outcome correction",
+            "nodes": [
+              "n1",
+              "n2",
+              "n4",
+              "n5"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Content moderation: AI, judgment, community",
@@ -321,6 +3103,102 @@
     {
       "label": "5.4",
       "src": "/figures/05/03-attention-economy-trap.svg",
+      "graph": {
+        "title": "Attention economy coordination trap",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Engagement Design",
+            "description": "Likes, autoplay, infinite scroll, ranked feed",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "User Validation Seeking",
+            "description": "Attention hijack and dopamine feedback",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Performative Content",
+            "description": "Posts optimized for likes, outrage, conformity",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Network Amplification",
+            "description": "Algorithmic + social spread of performance",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Authentic Connection",
+            "description": "Genuine human bonds, shared reality",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Design exploits validation circuits",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Users produce performance-optimized content",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Performance gets amplified by ranking",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Engagement metrics reinforce the design",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Performance culture crowds out authenticity",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Engagement ratchet",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Attention economy coordination trap",
@@ -331,6 +3209,119 @@
     {
       "label": "5.5",
       "src": "/figures/05/05-wikipedia-collective-intelligence.svg",
+      "graph": {
+        "title": "Wikipedia collective intelligence",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Individual Contribution",
+            "description": "Edits, expertise, volunteer motivation",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Knowledge Quality",
+            "description": "Emergent accuracy, coverage, neutrality",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Bad Edit Pressure",
+            "description": "Vandalism, bias, edit wars",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Community Norms",
+            "description": "NPOV, assume good faith, dispute resolution",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Platform Affordances",
+            "description": "Wiki software, edit history, discussion pages",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Low barriers and transparent history make contribution possible",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Contributors write and improve articles",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Bad edits degrade quality",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Norms and reverts suppress bad edits",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Disputes resolved well improve the norms as well as the content",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Norms recruit and retain good-faith editors",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Self-correcting norms",
+            "nodes": [
+              "n4",
+              "n3",
+              "n2"
+            ],
+            "minus_count": 2
+          },
+          {
+            "type": "reinforcing",
+            "label": "R2 — Virtuous participation",
+            "nodes": [
+              "n4",
+              "n1",
+              "n2"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 625,
       "height": 601,
       "title": "Wikipedia collective intelligence",
@@ -343,6 +3334,90 @@
     {
       "label": "6.1",
       "src": "/figures/06/01-uber-classification-failure.svg",
+      "graph": {
+        "title": "Uber crash: perception without awareness",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Sensor Perception",
+            "description": "Lidar/radar/camera detection",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Classifier Processing",
+            "description": "Object label churn",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Suppression Zone",
+            "description": "False-positive smoothing",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Emergency Braking",
+            "description": "Collision-avoidance action",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Contextual Awareness",
+            "description": "Missing third body: meaning",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Raw signal feeds classifier",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Unstable labels trigger suppression",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Suppression delays braking",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Awareness would stabilize 'pedestrian'",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Awareness would command early brake",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 743,
       "height": 649,
       "title": "Uber crash: perception without awareness",
@@ -353,6 +3428,86 @@
     {
       "label": "6.2",
       "src": "/figures/06/06-wiener-anti-aircraft-feedback.svg",
+      "graph": {
+        "title": "Wiener's predictor: feedback is the third body",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Target Maneuver",
+            "description": "Pilot evades deliberately, with statistical regularities",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Aim Error",
+            "description": "Distance between shell and plane",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Feedback Correction",
+            "description": "Observe the error and adjust",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Gun Aim",
+            "description": "Where the gun is pointed",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "A maneuvering target defeats a fixed aim",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Larger error produces a larger correction",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "The correction moves the aim",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Better aim, smaller error",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Cybernetic correction",
+            "nodes": [
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "Wiener's predictor: feedback is the third body",
@@ -363,6 +3518,101 @@
     {
       "label": "6.3",
       "src": "/figures/06/02-russell-alignment-loop.svg",
+      "graph": {
+        "title": "Russell's alignment three-body loop",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Ai Capability",
+            "description": "Optimization power",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Stated Objective",
+            "description": "Literal reward function",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Midas Divergence",
+            "description": "Gap between letter and intent",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Inferred Values",
+            "description": "IRL from observed behavior",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Human Intent",
+            "description": "What humans actually want",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Capability executes the objective",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Literal goal amplifies divergence",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Divergence prompts value inference",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Inferred values correct the objective",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Intent grounds inference",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Midas correction via IRL",
+            "nodes": [
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 716,
       "height": 649,
       "title": "Russell's alignment three-body loop",
@@ -373,6 +3623,90 @@
     {
       "label": "6.4",
       "src": "/figures/06/03-gebru-injustice-amplification.svg",
+      "graph": {
+        "title": "Gebru: technically fair, socially unjust",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Technical Accuracy",
+            "description": "Accuracy gap closed: 65% to 95% on Black faces",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Disparate Harm",
+            "description": "Wrongful arrests (Williams, Parks) in over-surveilled communities",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Biased Deployment",
+            "description": "Used by police and governments, concentrated in black and brown neighbourhoods",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Surveillance Efficiency",
+            "description": "More accurate identification of more people",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Justice Coordination",
+            "description": "Technical development coordinated with social context and lived experience",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "A more accurate system identifies more people more efficiently",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Deployment concentrates the capability on already over-policed communities",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Efficient surveillance converts into arrests and wrongful arrests",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Coordination with social context would redirect or block deployment",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Coordination with lived experience would reduce harm",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 739,
       "height": 649,
       "title": "Gebru: technically fair, socially unjust",
@@ -383,6 +3717,97 @@
     {
       "label": "6.5",
       "src": "/figures/06/04-crawford-material-stack.svg",
+      "graph": {
+        "title": "Crawford: AI's material three-body stack",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Resource Extraction",
+            "description": "Rare earths, energy, water",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Compute Infrastructure",
+            "description": "Data centers, chips, networks",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Externalized Costs",
+            "description": "Environmental damage and exploited labor left off the books",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "AI Output",
+            "description": "Every recommendation and generated image",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Human Labor",
+            "description": "Data labeling, content moderation, maintenance",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Material Accountability",
+            "description": "Coordination of technical progress with sustainability and justice",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Mined materials and energy build and run the infrastructure",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Infrastructure trains and serves the model",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Ghost workers label and moderate what the model learns from",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Production rises while environmental and social costs are excluded from the model",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Accountability would force costs back into the accounts",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 734,
       "height": 610,
       "title": "Crawford: AI's material three-body stack",
@@ -393,6 +3818,87 @@
     {
       "label": "6.6",
       "src": "/figures/06/05-consciousness-coordination.svg",
+      "graph": {
+        "title": "Consciousness as coordination architecture",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Pattern Recognition",
+            "description": "What is happening",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Causal Understanding",
+            "description": "Why it is happening",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Contextual Awareness",
+            "description": "What it means to do",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Grounded Action",
+            "description": "Intervention in world",
+            "category": "feedback",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Patterns invite causal inference",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Causes enable context",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Awareness selects action",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Action generates new perception",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Consciousness loop",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 656,
       "height": 649,
       "title": "Consciousness as coordination architecture",
@@ -405,6 +3911,102 @@
     {
       "label": "7.1",
       "src": "/figures/07/01-generative-design-three-body.svg",
+      "graph": {
+        "title": "Generative design three-body system",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Engineer Intent",
+            "description": "Goals, priorities, judgment",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "AI Exploration",
+            "description": "Generative search across design space",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Manufacturing Reality",
+            "description": "Materials, methods, feasibility",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Emergent Design",
+            "description": "Lighter, stronger, unimaginable form",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Intent seeds AI search direction",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Candidates tested against feasibility",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Feasibility reshapes intent",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Judgment selects direction",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Exploration yields novel forms",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Reality filters to buildable",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Coordination iteration",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "Generative design three-body system",
@@ -415,6 +4017,108 @@
     {
       "label": "7.2",
       "src": "/figures/07/07-mapreduce-failure-handling.svg",
+      "graph": {
+        "title": "Dean's MapReduce: coordinate with failure",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Distribution Scale",
+            "description": "Computation spread over thousands of machines",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Machine Failure",
+            "description": "Something is always failing at this scale",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Failed Tasks",
+            "description": "Work lost when a machine crashes",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Task Reassignment",
+            "description": "Master re-assigns the task to a healthy node",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Web-Scale Processing",
+            "description": "Processing the entire web",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "More machines, more failures",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Each crash strands tasks",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Stranded tasks trigger reassignment",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Reassignment clears them",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Scale is what makes web-size jobs possible",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Unhandled failures would stall the job",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Failure absorbed",
+            "nodes": [
+              "n3",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Dean's MapReduce: coordinate with failure",
@@ -425,6 +4129,94 @@
     {
       "label": "7.3",
       "src": "/figures/07/02-oxman-silk-pavilion.svg",
+      "graph": {
+        "title": "Silk Pavilion: material ecology coordination",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Biological Agents",
+            "description": "Silkworms spinning toward light/heat",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Computational Design",
+            "description": "Algorithmic scaffold geometry",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Robotic Fabrication",
+            "description": "Physical scaffold construction",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Emergent Structure",
+            "description": "Form neither method could build alone",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Geometry instructs the robot",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Scaffold guides worm behavior",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Worm patterns inform next iteration",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Biology completes the structure",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Robot lays the substrate",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Bio-computational loop",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 656,
       "height": 649,
       "title": "Silk Pavilion: material ecology coordination",
@@ -435,6 +4227,101 @@
     {
       "label": "7.4",
       "src": "/figures/07/03-vqe-hybrid-loop.svg",
+      "graph": {
+        "title": "VQE hybrid quantum-classical loop",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Classical Proposal",
+            "description": "Trial parameters, circuit prep",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Quantum Measurement",
+            "description": "Short-coherence state + energy read",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Classical Optimization",
+            "description": "Update parameters toward minimum",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Decoherence Limit",
+            "description": "Coherence time bounds run length",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Ground State Estimate",
+            "description": "Converged molecular energy",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Proposal sets the quantum circuit",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Measurements feed optimizer",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Optimizer produces next proposal",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Decoherence limits measurement fidelity",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Convergence yields estimate",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Variational convergence",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 626,
       "height": 601,
       "title": "VQE hybrid quantum-classical loop",
@@ -445,6 +4332,86 @@
     {
       "label": "7.5",
       "src": "/figures/07/06-mlops-feedback-loop.svg",
+      "graph": {
+        "title": "MLOps: model, system, continuous improvement",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Model Performance",
+            "description": "Accuracy, precision, recall",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "System Reliability",
+            "description": "Uptime, latency, scalability",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Production Intelligence",
+            "description": "What the model delivers in real use",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Continuous Improvement",
+            "description": "Feedback loops and retraining",
+            "category": "feedback",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "A better model predicts better",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "A reliable system actually serves the predictions",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Real-world results generate the feedback",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Retraining improves the model",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Learning loop",
+            "nodes": [
+              "n1",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "MLOps: model, system, continuous improvement",
@@ -455,6 +4422,106 @@
     {
       "label": "7.6",
       "src": "/figures/07/05-mlops-production-gap.svg",
+      "graph": {
+        "title": "MLOps production gap: missing coordination",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Model Development",
+            "description": "Notebook accuracy optimization",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "System Requirements",
+            "description": "Latency, throughput, cost",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Business Reality",
+            "description": "Use case, ROI, user behavior",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Production Value",
+            "description": "Deployed impact on the business",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Coordination Layer",
+            "description": "Missing day-one MLOps coordination",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Accuracy alone lifts value",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Meeting SLOs enables deployment",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Aligning to real use drives ROI",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Bigger models strain systems",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Coordination shapes model choices",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Coordination aligns system design",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Coordination keeps business in the loop",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 732,
       "height": 649,
       "title": "MLOps production gap: missing coordination",
@@ -467,6 +4534,101 @@
     {
       "label": "8.1",
       "src": "/figures/08/01-intelligence-explosion.svg",
+      "graph": {
+        "title": "Intelligence explosion as three-body recursion",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Human Intent",
+            "description": "Values, goals, constraints set by designers",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "AI Capability",
+            "description": "Recursive self-improvement of models",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Coordination Layer",
+            "description": "Alignment preservation across recursion",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Value Alignment",
+            "description": "How well AI acts reflects human intent",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Aligned Superintelligence",
+            "description": "Capability and values stay coordinated",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Intent defines the coordination rules",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Faster capability growth strains the coordination layer",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Coordination preserves alignment through recursion",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Aligned recursion authorizes further capability",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Alignment + capability yields aligned superintelligence",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Coordination brake",
+            "nodes": [
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 1
+          }
+        ]
+      },
       "width": 643,
       "height": 601,
       "title": "Intelligence explosion as three-body recursion",
@@ -477,6 +4639,101 @@
     {
       "label": "8.2",
       "src": "/figures/08/03-hassabis-agi.svg",
+      "graph": {
+        "title": "Hassabis: AGI as coordination of capabilities",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Specialized Capabilities",
+            "description": "Perception, reasoning, planning, motor",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Meta Learning",
+            "description": "Learning to learn, cross-domain transfer",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Goal Directed Behavior",
+            "description": "Value-driven decisions",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination System",
+            "description": "Routes which capability fires when",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "General Intelligence",
+            "description": "Novel-problem performance",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Capabilities feed the coordinator",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Goals steer coordination priorities",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Coordination routes transfer signal",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Transfer improves each capability",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Coordination produces novel-problem skill",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Coordinated transfer flywheel",
+            "nodes": [
+              "n1",
+              "n4",
+              "n2"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 624,
       "height": 601,
       "title": "Hassabis: AGI as coordination of capabilities",
@@ -487,6 +4744,120 @@
     {
       "label": "8.3",
       "src": "/figures/08/02-bostrom-control.svg",
+      "graph": {
+        "title": "Bostrom: orthogonality and the control problem",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Corrigibility",
+            "description": "Accepts correction; humans can modify its goals",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Goal Structure",
+            "description": "What the superintelligence wants",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Value Learning",
+            "description": "Learns human values instead of fixed goals; stays uncertain",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Existential Outcome",
+            "description": "Flourishing or extinction",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Instrumental Convergence",
+            "description": "Self-preservation, resource acquisition, self-improvement",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Intelligence Capability",
+            "description": "How much smarter than humans",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n7",
+            "label": "True Human Values",
+            "description": "What humans would endorse on reflection (CEV)",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "More capability makes instrumental goals easier to pursue",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Almost any goal structure converges on the same instrumental goals",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Misaligned convergent behaviour leads toward catastrophe",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Value learning shapes what the system wants",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Corrigibility lets humans modify the goals",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n7",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Real human values are the target of alignment",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n7",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Value learning can only approximate them",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 698,
       "height": 649,
       "title": "Bostrom: orthogonality and the control problem",
@@ -497,6 +4868,125 @@
     {
       "label": "8.4",
       "src": "/figures/08/04-seti-coordination-signatures.svg",
+      "graph": {
+        "title": "SETI: searching for coordination signatures",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Human Hypothesis",
+            "description": "What coordination patterns to look for",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "AI Pattern Detection",
+            "description": "ML anomaly search over massive datasets",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Physical Reality",
+            "description": "What is actually in the universe",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Signatures",
+            "description": "Dyson excess, biosignatures, transits",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Intelligence Detection",
+            "description": "Verified discovery of coordination",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Alien Coordination Mode",
+            "description": "How aliens actually couple to physics",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Hypotheses define AI search targets",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Physics emits observable patterns",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "AI surfaces candidate signatures",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Verified signatures -> detection",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Each detection refines hypotheses",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Alien mode determines what is emitted",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n6",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Alien mode shapes which guesses work",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Hypothesis-detection flywheel",
+            "nodes": [
+              "n1",
+              "n2",
+              "n4",
+              "n5"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 735,
       "height": 610,
       "title": "SETI: searching for coordination signatures",
@@ -507,6 +4997,124 @@
     {
       "label": "8.5",
       "src": "/figures/08/05-dark-forest.svg",
+      "graph": {
+        "title": "Liu Cixin: dark forest as coordination failure",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Communication Delay",
+            "description": "Light-speed limits across civilizations",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Value Unknowability",
+            "description": "Alien minds are incomprehensible",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Perceived Threat",
+            "description": "Game-theoretic fear of the other",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Preemptive Posture",
+            "description": "Hide or strike first",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Cosmic Silence",
+            "description": "Observed absence of coordination",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n6",
+            "label": "Coordination Architecture",
+            "description": "Verification, shared math, mutual transparency",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Delay prevents reassurance",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Unknown values raise threat estimate",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Threat drives preemption",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "Preemption produces silence",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Silence reinforces suspicion",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Architecture would dampen threat",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n6",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Architecture would break silence",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Silence begets silence",
+            "nodes": [
+              "n3",
+              "n4",
+              "n5"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 743,
       "height": 610,
       "title": "Liu Cixin: dark forest as coordination failure",
@@ -517,6 +5125,109 @@
     {
       "label": "8.6",
       "src": "/figures/08/06-consciousness-coordination.svg",
+      "graph": {
+        "title": "Consciousness as coordination (Chalmers, Seth, Nagel)",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Physical Processes",
+            "description": "Neural or computational substrate",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Subjective Experience",
+            "description": "Qualia, what-it-is-likeness",
+            "category": "driver",
+            "is_latent": true
+          },
+          {
+            "id": "n3",
+            "label": "Prediction Error",
+            "description": "Precision-weighted mismatch between top-down prediction and bottom-up signal",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Unified Awareness",
+            "description": "Meta-coordination of function and experience",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Psychophysical Laws",
+            "description": "The bridging principles (Chalmers)",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Processing feeds the attention schema",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Schema coordinates function with experience",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Experience is one aspect of awareness",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Awareness steers downstream processing",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Bridging laws couple physics to experience",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Bridging laws couple experience to physics",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Meta-coordination loop",
+            "nodes": [
+              "n1",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 829,
       "height": 610,
       "title": "Consciousness as coordination (Chalmers, Seth, Nagel)",
@@ -529,6 +5240,98 @@
     {
       "label": "9.1",
       "src": "/figures/09/01-stanford-ai-deployment.svg",
+      "graph": {
+        "title": "Stanford AI deployment three-body failure",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Capability",
+            "description": "Diagnostic accuracy, speed, scale",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Radiologist Workflow",
+            "description": "Expertise, judgment, trust",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Hospital Operations",
+            "description": "Liability, insurance, integration",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Deployment Outcome",
+            "description": "Sustained clinical use (or shutdown)",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Integration Coordination",
+            "description": "Missing third-body layer that would align all three",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Unilateral AI accuracy undermines radiologist trust",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Capability without protocol creates liability ambiguity",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Workflow acceptance sustains deployment",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Operational fit (reimbursement, legal) sustains deployment",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Coordination layer would align workflow with AI",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Coordination layer would align operations with AI",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 750,
       "height": 649,
       "title": "Stanford AI deployment three-body failure",
@@ -539,6 +5342,109 @@
     {
       "label": "9.2",
       "src": "/figures/09/02-chollet-death-spiral.svg",
+      "graph": {
+        "title": "Chollet coordination death spiral",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "System Complexity",
+            "description": "Components, features, dependencies",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Integration Overhead",
+            "description": "APIs, protocols, coordination tax",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Cognitive Load",
+            "description": "Mental models developers must hold",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Innovation Rate",
+            "description": "New capability shipped per unit effort",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Coordination Abstractions",
+            "description": "Keras-style interfaces that hide complexity",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "More components → more integration points",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Coordination tax raises mental burden",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Overloaded devs add workarounds, complexity",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Cognitive load suppresses innovation",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Abstractions absorb integration overhead",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Abstractions lower cognitive load",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Coordination death spiral",
+            "nodes": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 756,
       "height": 649,
       "title": "Chollet coordination death spiral",
@@ -549,6 +5455,121 @@
     {
       "label": "9.3",
       "src": "/figures/09/08-senge-shifting-the-burden.svg",
+      "graph": {
+        "title": "Senge: shifting the burden",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Problem Symptom",
+            "description": "Harm or failure visible to the organisation",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Quick Fix",
+            "description": "Content filter, alignment patch, guardrail",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Solution Capacity",
+            "description": "Ability and motivation to implement the real fix",
+            "category": "feedback",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Fundamental Solution",
+            "description": "Changing the structure that produces the harm",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Symptoms prompt a fast fix",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n1",
+            "polarity": "negative",
+            "description": "The fix relieves the symptom",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Symptoms also create pressure for the real solution",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n1",
+            "polarity": "negative",
+            "description": "The real solution would remove the cause",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "Relief lets the capacity for the real fix atrophy",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Capacity is what carries out the fundamental solution",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "balancing",
+            "label": "B1 — Quick fix",
+            "nodes": [
+              "n1",
+              "n2"
+            ],
+            "minus_count": 1
+          },
+          {
+            "type": "balancing",
+            "label": "B2 — Fundamental solution",
+            "nodes": [
+              "n1",
+              "n3"
+            ],
+            "minus_count": 1
+          },
+          {
+            "type": "reinforcing",
+            "label": "R3 — Shifting the burden",
+            "nodes": [
+              "n2",
+              "n4",
+              "n3",
+              "n1"
+            ],
+            "minus_count": 2
+          }
+        ]
+      },
       "width": 650,
       "height": 649,
       "title": "Senge: shifting the burden",
@@ -559,6 +5580,98 @@
     {
       "label": "9.4",
       "src": "/figures/09/03-yang-automation-distribution.svg",
+      "graph": {
+        "title": "Automation–distribution coordination break",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Automation Capability",
+            "description": "AI automates routine tasks and jobs",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Economic Security",
+            "description": "Income, purpose and security for people",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Wage Income",
+            "description": "Income distributed through wages",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Job Displacement",
+            "description": "Jobs with no residual human task are eliminated",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Distribution Institutions",
+            "description": "Unions, progressive taxation, minimum wage that kept pace with productivity",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Automation eliminates jobs that are mostly routine",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Wages tied to jobs disappear with the jobs",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Wages are how most people receive income",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Productivity raises abundance",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Institutions that distribute gains broadly protect security",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "They keep wages tied to productivity",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 750,
       "height": 649,
       "title": "Automation–distribution coordination break",
@@ -569,6 +5682,90 @@
     {
       "label": "9.5",
       "src": "/figures/09/05-raworth-doughnut-overshoot.svg",
+      "graph": {
+        "title": "Raworth doughnut overshoot and shortfall",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "GDP Growth",
+            "description": "The single metric current economics optimises",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Ecological Overshoot",
+            "description": "Breaching the planetary ceiling",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Social Shortfall",
+            "description": "Basic needs below the social foundation",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Human Flourishing",
+            "description": "Needs met within planetary limits",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Regenerative Distribution",
+            "description": "Worker ownership, commons, circular economy",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Growth without regeneration consumes ecological capacity",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Overshoot undermines the conditions for flourishing",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Unmet needs mean no flourishing",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "A regenerative economy restores ecology",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "negative",
+            "description": "A distributive economy meets needs",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 752,
       "height": 649,
       "title": "Raworth doughnut overshoot and shortfall",
@@ -579,6 +5776,98 @@
     {
       "label": "9.6",
       "src": "/figures/09/09-autor-atm-paradox.svg",
+      "graph": {
+        "title": "Autor: why ATMs raised teller employment",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Routine Task Automation",
+            "description": "ATMs take over routine transactions",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Branch Operating Cost",
+            "description": "Labor cost per branch",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Branch Count",
+            "description": "Many more branches",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Teller Employment",
+            "description": "About 300,000 in 1970 to 500,000 by 2010",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Residual Human Tasks",
+            "description": "Advice, relationships, judgment that stay with people",
+            "category": "mediator",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Automation lowers the labor cost of a branch",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Cheaper branches mean more branches",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "More branches need more tellers",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n5",
+            "polarity": "negative",
+            "description": "Fewer tellers are needed per branch",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Automating the routine part frees the human part",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "polarity": "positive",
+            "description": "A job with residual human tasks transforms rather than vanishes",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": []
+      },
       "width": 624,
       "height": 601,
       "title": "Autor: why ATMs raised teller employment",
@@ -589,6 +5878,98 @@
     {
       "label": "9.7",
       "src": "/figures/09/07-eisenstein-gift-or-market.svg",
+      "graph": {
+        "title": "Eisenstein: AI as gift economy or market logic",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Matching",
+            "description": "Matching needs with gifts, tracking reciprocity",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Market Logic",
+            "description": "Everything priced and monetised",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Gift Reciprocity",
+            "description": "Giving and obligation without money",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Community Connection",
+            "description": "Relationships, trust and meaning",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Market-Gift Coordination",
+            "description": "Markets for goods, gifts for relationships and meaning",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "AI can enable a gift economy at scale",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "AI can equally amplify market logic",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Monetisation destroys the remaining gift relationships",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Gift relationships build community",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Coordination keeps market logic to goods and services",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "and protects gifts for relationships and meaning",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 750,
       "height": 649,
       "title": "Eisenstein: AI as gift economy or market logic",
@@ -599,6 +5980,82 @@
     {
       "label": "9.8",
       "src": "/figures/09/04-turkle-conversation-erosion.svg",
+      "graph": {
+        "title": "Turkle conversation erosion loop",
+        "identifiability": "not_identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Mediated Communication",
+            "description": "Texts, calls, feeds, notifications",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Fragmented Attention",
+            "description": "Trained by constant stimulation and speed",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Conversation Skill",
+            "description": "Sustained attention, tolerance for silence, vulnerability",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Empathy Capacity",
+            "description": "Embodied presence and shared discomfort",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Cultural Norms",
+            "description": "Device-free zones, intentional use",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Mediation trains fragmented attention",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "negative",
+            "description": "Fragmented attention erodes conversation skill",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Conversation builds relational resilience and empathy",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "polarity": "negative",
+            "description": "Norms such as device-free zones protect attention",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 723,
       "height": 649,
       "title": "Turkle conversation erosion loop",
@@ -611,6 +6068,83 @@
     {
       "label": "X.1",
       "src": "/figures/x/chX-08-three-triads.svg",
+      "graph": {
+        "title": "The book as a coordination system",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Foundation Triad",
+            "description": "Chapters 1-3: the physics of coordination",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Application Triad",
+            "description": "Chapters 4-6: the proof under real conditions",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Transcendence Triad",
+            "description": "Chapters 7-9: the stakes and the barriers",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Coordination Consciousness",
+            "description": "A way of seeing that changes how you act",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Without the foundation: ambition without architecture",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Without application: philosophy without grip",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Without the stakes: short-horizon thinking",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Application tests the foundation",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Stakes grow out of what application revealed",
+            "has_delay": false,
+            "is_confounding": false
+          }
+        ],
+        "loops": []
+      },
       "width": 657,
       "height": 649,
       "title": "The book as a coordination system",
@@ -621,6 +6155,104 @@
     {
       "label": "X.2",
       "src": "/figures/x/chX-01-three-ware-resolution.svg",
+      "graph": {
+        "title": "Three Ware Problem: Hardware ↔ Software ↔ Knowware",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Hardware Substrate",
+            "description": "Neurons, silicon, qubits — physical compute",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "Software Patterns",
+            "description": "Algorithms, habits, cultural norms",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Conscious Coordination",
+            "description": "Substrate and pattern coordinating with awareness of the coordination",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Emergent Knowware",
+            "description": "Adaptive intelligence, awareness, meaning",
+            "category": "outcome",
+            "is_latent": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Hardware feeds coordination layer",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Software feeds coordination layer",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Coordination emits knowware",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n2",
+            "polarity": "positive",
+            "description": "Knowware rewrites the software patterns",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "polarity": "positive",
+            "description": "Knowware reshapes hardware it runs on",
+            "has_delay": true,
+            "is_confounding": false
+          }
+        ],
+        "loops": [
+          {
+            "type": "reinforcing",
+            "label": "R1 — Knowware self-lift",
+            "nodes": [
+              "n1",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          },
+          {
+            "type": "reinforcing",
+            "label": "R2 — Pattern evolution",
+            "nodes": [
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "minus_count": 0
+          }
+        ]
+      },
       "width": 649,
       "height": 649,
       "title": "Three Ware Problem: Hardware ↔ Software ↔ Knowware",
@@ -631,6 +6263,90 @@
     {
       "label": "X.3",
       "src": "/figures/x/chX-07-worked-example-context-panel.svg",
+      "graph": {
+        "title": "Worked example: the missing context panel",
+        "identifiability": "identifiable",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AI Tool Output",
+            "description": "Excellent accuracy, arriving decoupled from the work",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n3",
+            "label": "Shared Context Interface",
+            "description": "Panel showing available information, gaps and confidence",
+            "category": "mediator",
+            "is_latent": false
+          },
+          {
+            "id": "n4",
+            "label": "Adoption",
+            "description": "11% flat, then 74% after three weeks",
+            "category": "outcome",
+            "is_latent": false
+          },
+          {
+            "id": "n2",
+            "label": "User Judgment",
+            "description": "Users decide inside their own workflow",
+            "category": "driver",
+            "is_latent": false
+          },
+          {
+            "id": "n5",
+            "label": "Contextual Coordination",
+            "description": "Handoffs, liability, reputation cost: the ignored third body",
+            "category": "latent",
+            "is_latent": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "The tool shows what it knew and did not know",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "Users see the tool's reasoning in light of the case",
+            "has_delay": false,
+            "is_confounding": false
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Both bodies can now work together",
+            "has_delay": true,
+            "is_confounding": false
+          },
+          {
+            "from": "n5",
+            "to": "n3",
+            "polarity": "positive",
+            "description": "The interface makes the absent third body legible",
+            "has_delay": false,
+            "is_confounding": true
+          },
+          {
+            "from": "n5",
+            "to": "n4",
+            "polarity": "positive",
+            "description": "Its absence explains why better training and mandates failed",
+            "has_delay": false,
+            "is_confounding": true
+          }
+        ],
+        "loops": []
+      },
       "width": 750,
       "height": 649,
       "title": "Worked example: the missing context panel",
