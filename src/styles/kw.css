@@ -1032,5 +1032,55 @@ html.kw-dock-off .kw-foot { padding-bottom: calc(clamp(24px,3vw,32px) + env(safe
 html[data-theme="dark"] .kw-prose .kw-fig { background: #fff; }
 html[data-theme="dark"] .kw-fig img { mix-blend-mode: normal; }
 html[data-theme="dark"] .kw-fig figcaption { background: var(--paper); }
+/* Interactive causal figures (src/scripts/causal-figure.js). Transparent: every colour is a --cf-* token that follows the theme. */
+.kw-cf {
+  --cf-pos: #1a5a32; --cf-neg: #7a1a1a; --cf-conf: #8a8a8a; --cf-latent: #8a8a8a;
+  --cf-driver: #0c3a6a; --cf-outcome: #d9621c; --cf-mediator: #3a1a6a; --cf-feedback: #1a5a32; --cf-loopB: #b85a1a;
+}
+html[data-theme="dark"] .kw-cf {
+  --cf-pos: #5fcf8a; --cf-neg: #f08585; --cf-conf: #8f93a0; --cf-latent: #8f93a0;
+  --cf-driver: #7fb2ff; --cf-outcome: #ff9d5c; --cf-mediator: #c3a8ff; --cf-feedback: #5fcf8a; --cf-loopB: #ffa25e;
+}
+html[data-theme="dark"] .kw-prose .kw-fig--live { background: var(--paper); }
+.kw-cf-plate { padding: 8px 10px 2px; background: transparent; }
+.kw-cf-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.kw-cf-svg text { font-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+.kw-cf-svg .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.kw-cf-svg .n { cursor: pointer; outline: none; transition: opacity .35s; }
+.kw-cf-svg .n:focus-visible .body { stroke-width: 3.2; stroke: var(--signal-ink); }
+.kw-cf-svg .e { transition: opacity .35s; }
+.kw-cf-svg .dim { opacity: .13; }
+.kw-cf-svg .hid { opacity: 0; pointer-events: none; }
+.kw-cf-svg .e.hl path.line { stroke-width: 2.8; }
+.kw-cf-svg .bd { fill: var(--paper); }
+.kw-cf-svg .e.draw { animation: kw-cf-fade .35s both; }
+.kw-cf-svg .e.draw path.line.solid { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: kw-cf-draw .9s ease forwards; }
+.kw-cf-svg .n.pop .inner { animation: kw-cf-pop .5s cubic-bezier(.2,.9,.3,1.2) both; transform-box: fill-box; transform-origin: center; }
+@keyframes kw-cf-draw { to { stroke-dashoffset: 0; } }
+@keyframes kw-cf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kw-cf-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+.kw-cf-prog { height: 2px; margin: 0 14px; background: var(--rule); }
+.kw-cf-prog i { display: block; height: 100%; width: 0; background: var(--signal-ink); }
+.kw-cf-ctrl { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px 6px; align-items: center; }
+.kw-cf-btn {
+  font: 600 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 10px; min-height: 34px; cursor: pointer; border-radius: 0; text-decoration: none; display: inline-flex; align-items: center;
+}
+.kw-cf-btn:hover, .kw-cf-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.kw-cf-btn:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 2px; }
+.kw-cf-btn[disabled] { opacity: .35; cursor: default; background: transparent; color: var(--ink); }
+.kw-cf-R { border-color: var(--cf-pos); color: var(--cf-pos); }
+.kw-cf-B { border-color: var(--cf-loopB); color: var(--cf-loopB); }
+.kw-cf-R:hover, .kw-cf-R[aria-pressed="true"] { background: var(--cf-pos); color: var(--paper); }
+.kw-cf-B:hover, .kw-cf-B[aria-pressed="true"] { background: var(--cf-loopB); color: var(--paper); }
+.kw-cf-sp { flex: 1; }
+.kw-cf-step { font: 600 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--sub); }
+.kw-cf-link { border-color: var(--rule); color: var(--sub); }
+.kw-cf-info {
+  margin: 4px 14px 12px; padding: 9px 11px; min-height: 6.4em; background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border-left: 3px solid var(--rule); font: 400 13px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink);
+}
+.kw-cf-info strong { font-weight: 700; letter-spacing: .02em; }
+@media (prefers-reduced-motion: reduce) { .kw-cf-svg *, .kw-cf-prog i { animation: none !important; transition: none !important; } }
 /* The triptych is an overview of three diagrams that follow as figures of their own, so it gets a little more width. */
 .kw-prose .kw-fig--wide { max-width: 860px; }

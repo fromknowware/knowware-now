@@ -13,6 +13,8 @@
 // in; the author decides whether it is redrawn or removed. MANUSCRIPT_REF=<branch> reads another ref.
 //
 // Output (commit both): public/figures/<chapter>/<slug>.svg (cropped to the drawing) and src/content/figures.json.
+// figures.json also carries each figure's graph (nodes, links, loops) for the interactive version (src/scripts/causal-figure.js),
+// which the loader embeds in the gated chapter HTML. Figures listed in HAND_EDITED stay static.
 // The loader (src/loaders/manuscript.ts) inserts each figure after the paragraph that starts with `after`.
 // Cropping measures each drawing in headless Chrome (CHROME=/path/to/chrome to override).
 
@@ -33,6 +35,10 @@ const PAD = 28;
 
 // Paragraph starts (first words) for a figure whose anchor no longer resolves. Empty since the 2026-10-19 audit.
 const OVERRIDES = {};
+
+// Figures whose committed SVG was edited by hand (3.5 AlphaGo, simplified 2026-11-09, commit 5341fe7). Sync leaves their
+// SVG alone and does not give them an interactive version, which would redraw the full graph over the author's design.
+const HAND_EDITED = new Set(['03/04-alphago-three-networks']);
 
 const STOP = new Set('the a an of to and in that is it for as with on by or be are this their its not from at which can we you they what how more than into when if but has have was were will would about also'.split(' '));
 const words = (s) => (s.replace(/[*_`]/g, '').toLowerCase().replace(/’/g, "'").match(/[a-z0-9]+/g) ?? []);
@@ -187,10 +193,20 @@ for (const c of CHAPTERS) {
   for (const [n, s] of list.entries()) {
     const label = `${c === 'X' ? 'X' : Number(c)}.${n + 1}`;
     const slug = s.row.slug.replace(/^ch\d+-/, '');
-    await writeFile(join(ROOT, 'public/figures', id, `${slug}.svg`), s.out.svg);
+    const hand = HAND_EDITED.has(`${id}/${slug}`);
+    if (!hand) await writeFile(join(ROOT, 'public/figures', id, `${slug}.svg`), s.out.svg);
+    const g = s.graph;
     figures[id].push({
       label,
       src: `/figures/${id}/${slug}.svg`,
+      // The graph the interactive version draws from. It lives in figures.json (and so in the gated chapter HTML), not in public/,
+      // so figure descriptions and summaries stay behind the reader gate like the chapter text they paraphrase.
+      ...(hand ? {} : { graph: {
+        title: g.title, identifiability: g.identifiability,
+        nodes: g.nodes.map(({ id, label, description, category, is_latent }) => ({ id, label, description, category, is_latent: !!is_latent })),
+        edges: g.edges.map(({ from, to, polarity, description, has_delay, is_confounding }) => ({ from, to, polarity, description, has_delay: !!has_delay, is_confounding: !!is_confounding })),
+        loops: (g.loops ?? []).map(({ type, label, nodes, minus_count }) => ({ type, label, nodes, minus_count })),
+      } }),
       width: s.out.w,
       height: s.out.h,
       title: s.graph.title,

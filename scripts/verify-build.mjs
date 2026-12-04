@@ -83,6 +83,18 @@ if (existsSync(fullPath)) {
     if (!existsSync(join(root, 'public', f.src))) missing.push(`${f.src} missing`);
   }
   check('every figure in figures.json renders in its full chapter and has its image', missing.length === 0, missing.join(', '));
+  // Interactive figures: the graph travels inside the gated chapter HTML (never as a public file), names only real nodes,
+  // and the page script is same-origin.
+  const badGraph = [];
+  for (const [slug, list] of Object.entries(figs)) for (const f of list) {
+    if (!f.graph) continue;
+    const ids = new Set(f.graph.nodes.map((n) => n.id));
+    if (!f.graph.edges.every((e) => ids.has(e.from) && ids.has(e.to))) badGraph.push(`${f.label}: edge names a missing node`);
+    if (!(full[slug] ?? '').includes(`id="fig-${f.label.replace('.', '-')}"`) || !(full[slug] ?? '').includes('class="kw-fig-graph"')) badGraph.push(`${f.label}: graph not in the chapter page`);
+  }
+  check('every interactive figure has valid graph data inside its gated chapter page', badGraph.length === 0, badGraph.join('; '));
+  check('no figure graph is a public file (it would leak chapter-derived text past the gate)', !files.some((f) => /dist[\\/]figures[\\/].*\.json$/.test(f)));
+  check('script-src stays same-origin (no remote scripts for the figures)', !/script-src[^;]*https?:/.test(csp));
 }
 
 // 4. The synthesis disclosure travels with every Markdown file that can hold voices.
