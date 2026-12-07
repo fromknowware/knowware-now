@@ -40,7 +40,8 @@ if (existsSync(gatedPath)) {
   const corpus = text.map((f) => read(f)).join('\n');
   for (const slug of slugs) {
     // A sentence from ~65% through the chapter: past the free preview, so it must not be anywhere public.
-    const md = chapters[slug].markdown;
+    // Probe the prose only: figure blocks are embedded in the Markdown and carry geometry that repeats across figures.
+    const md = chapters[slug].markdown.replace(/<figure[\s\S]*?<\/figure>/g, '');
     const sentences = md.slice(Math.floor(md.length * 0.65)).split(/(?<=[.!?])\s+/).filter((s) => s.length > 90 && !/[<>`|]/.test(s));
     const probe = sentences[0] ? sentences[0].slice(0, 80) : '';
     check(`chapter ${slug}: a late sentence is not in any public file`, probe.length > 0 && !corpus.includes(probe), probe ? '' : 'could not pick a probe');
@@ -90,9 +91,10 @@ if (existsSync(fullPath)) {
     if (!f.graph) continue;
     const ids = new Set(f.graph.nodes.map((n) => n.id));
     if (!f.graph.edges.every((e) => ids.has(e.from) && ids.has(e.to))) badGraph.push(`${f.label}: edge names a missing node`);
+    if (!f.model || f.model.edges?.length !== f.graph.edges.length || f.model.nodes?.length !== f.graph.nodes.length) badGraph.push(`${f.label}: geometry model does not match the graph`);
     if (!(full[slug] ?? '').includes(`id="fig-${f.label.replace('.', '-')}"`) || !(full[slug] ?? '').includes('class="kw-fig-graph"')) badGraph.push(`${f.label}: graph not in the chapter page`);
   }
-  check('every interactive figure has valid graph data inside its gated chapter page', badGraph.length === 0, badGraph.join('; '));
+  check('every interactive figure has valid graph data and geometry inside its gated chapter page', badGraph.length === 0, badGraph.join('; '));
   check('no figure graph is a public file (it would leak chapter-derived text past the gate)', !files.some((f) => /dist[\\/]figures[\\/].*\.json$/.test(f)));
   check('script-src stays same-origin (no remote scripts for the figures)', !/script-src[^;]*https?:/.test(csp));
 }

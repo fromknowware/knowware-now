@@ -1032,30 +1032,30 @@ html.kw-dock-off .kw-foot { padding-bottom: calc(clamp(24px,3vw,32px) + env(safe
 html[data-theme="dark"] .kw-prose .kw-fig { background: #fff; }
 html[data-theme="dark"] .kw-fig img { mix-blend-mode: normal; }
 html[data-theme="dark"] .kw-fig figcaption { background: var(--paper); }
-/* Interactive causal figures (src/scripts/causal-figure.js). Transparent: every colour is a --cf-* token that follows the theme. */
+/* Interactive causal figures (src/scripts/causal-figure.js). Transparent: every colour is a --cf-* token that follows the theme.
+   The drawing's own rules (.cf-n, .cf-e, ...) come from figure-draw.js; only tokens and interaction states live here. */
 .kw-cf {
-  --cf-pos: #1a5a32; --cf-neg: #7a1a1a; --cf-conf: #8a8a8a; --cf-latent: #8a8a8a;
-  --cf-driver: #0c3a6a; --cf-outcome: #d9621c; --cf-mediator: #3a1a6a; --cf-feedback: #1a5a32; --cf-loopB: #b85a1a;
+  --cf-ink: var(--ink); --cf-sub: var(--sub); --cf-bgs: var(--paper);
+  --cf-driver: #1F4E9E; --cf-mediator: #5B3FA0; --cf-outcome: #C9540F; --cf-feedback: #1B7A4B; --cf-latent: #6B7080;
+  --cf-pos: #1B7A4B; --cf-neg: #B3261E; --cf-conf: #6B7080; --cf-loopR: #1B7A4B; --cf-loopB: #B3261E;
 }
 html[data-theme="dark"] .kw-cf {
-  --cf-pos: #5fcf8a; --cf-neg: #f08585; --cf-conf: #8f93a0; --cf-latent: #8f93a0;
-  --cf-driver: #7fb2ff; --cf-outcome: #ff9d5c; --cf-mediator: #c3a8ff; --cf-feedback: #5fcf8a; --cf-loopB: #ffa25e;
+  --cf-driver: #8DB4FF; --cf-mediator: #BFA9FF; --cf-outcome: #FF9D5C; --cf-feedback: #62D494; --cf-latent: #9AA0AE;
+  --cf-pos: #62D494; --cf-neg: #FF8A80; --cf-conf: #9AA0AE; --cf-loopR: #62D494; --cf-loopB: #FF8A80;
 }
 html[data-theme="dark"] .kw-prose .kw-fig--live { background: var(--paper); }
 .kw-cf-plate { padding: 8px 10px 2px; background: transparent; }
-.kw-cf-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
-.kw-cf-svg text { font-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
-.kw-cf-svg .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-.kw-cf-svg .n { cursor: pointer; outline: none; transition: opacity .35s; }
-.kw-cf-svg .n:focus-visible .body { stroke-width: 3.2; stroke: var(--signal-ink); }
-.kw-cf-svg .e { transition: opacity .35s; }
-.kw-cf-svg .dim { opacity: .13; }
-.kw-cf-svg .hid { opacity: 0; pointer-events: none; }
-.kw-cf-svg .e.hl path.line { stroke-width: 2.8; }
-.kw-cf-svg .bd { fill: var(--paper); }
-.kw-cf-svg .e.draw { animation: kw-cf-fade .35s both; }
-.kw-cf-svg .e.draw path.line.solid { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: kw-cf-draw .9s ease forwards; }
-.kw-cf-svg .n.pop .inner { animation: kw-cf-pop .5s cubic-bezier(.2,.9,.3,1.2) both; transform-box: fill-box; transform-origin: center; }
+.cf-live { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.cf-live .cf-node { cursor: pointer; outline: none; transition: opacity .35s; }
+.cf-live .cf-node:focus-visible .cf-n { stroke-width: 3.4; stroke: var(--signal-ink); }
+.cf-live .cf-edge, .cf-live .cf-loop { transition: opacity .35s; }
+.cf-live .dim { opacity: .13; }
+.cf-live .hid { opacity: 0; pointer-events: none; }
+.cf-live .cf-edge.hl .cf-e { stroke-width: 3; }
+.cf-live .cf-edge.hl .cf-h { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }
+.cf-live .cf-edge.draw { animation: kw-cf-fade .35s both; }
+.cf-live .cf-edge.draw .cf-e:not(.cf-conf) { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: kw-cf-draw .9s ease forwards; }
+.cf-live .cf-node.pop { transform-box: fill-box; transform-origin: center; animation: kw-cf-pop .5s cubic-bezier(.2,.9,.3,1.2) both; }
 @keyframes kw-cf-draw { to { stroke-dashoffset: 0; } }
 @keyframes kw-cf-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kw-cf-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
@@ -1069,9 +1069,9 @@ html[data-theme="dark"] .kw-prose .kw-fig--live { background: var(--paper); }
 .kw-cf-btn:hover, .kw-cf-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .kw-cf-btn:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 2px; }
 .kw-cf-btn[disabled] { opacity: .35; cursor: default; background: transparent; color: var(--ink); }
-.kw-cf-R { border-color: var(--cf-pos); color: var(--cf-pos); }
+.kw-cf-R { border-color: var(--cf-loopR); color: var(--cf-loopR); }
 .kw-cf-B { border-color: var(--cf-loopB); color: var(--cf-loopB); }
-.kw-cf-R:hover, .kw-cf-R[aria-pressed="true"] { background: var(--cf-pos); color: var(--paper); }
+.kw-cf-R:hover, .kw-cf-R[aria-pressed="true"] { background: var(--cf-loopR); color: var(--paper); }
 .kw-cf-B:hover, .kw-cf-B[aria-pressed="true"] { background: var(--cf-loopB); color: var(--paper); }
 .kw-cf-sp { flex: 1; }
 .kw-cf-step { font: 600 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--sub); }
@@ -1081,6 +1081,6 @@ html[data-theme="dark"] .kw-prose .kw-fig--live { background: var(--paper); }
   border-left: 3px solid var(--rule); font: 400 13px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink);
 }
 .kw-cf-info strong { font-weight: 700; letter-spacing: .02em; }
-@media (prefers-reduced-motion: reduce) { .kw-cf-svg *, .kw-cf-prog i { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .cf-live *, .kw-cf-prog i { animation: none !important; transition: none !important; } }
 /* The triptych is an overview of three diagrams that follow as figures of their own, so it gets a little more width. */
 .kw-prose .kw-fig--wide { max-width: 860px; }
