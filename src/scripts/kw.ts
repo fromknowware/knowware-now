@@ -1,5 +1,6 @@
 // Knowware client runtime — countdown, dock, menu, theme
 // Runs once on DOMContentLoaded, no framework
+import './causal-figure.js'; // interactive causal figures (upgrades <figure data-graph> in place)
 
 const DEADLINE_ISO = '2026-12-21T23:59:59-05:00';
 
