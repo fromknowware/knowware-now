@@ -1,4 +1,4 @@
-// VENDORED by scripts/sync-figures.mjs from the manuscript repo (_meta/tools/figures/assemble.mjs @ figures/polished-renderer). Do not edit here;
+// VENDORED by scripts/sync-figures.mjs from the manuscript repo (_meta/tools/figures/assemble.mjs @ main). Do not edit here;
 // change it in the manuscript and re-run the sync. Pure: model in, SVG string out; no fonts, no measuring.
 // Pure assembler: model -> SVG string. No fonts, no measuring, no dependencies, so the website can vendor this file as is.
 // Themes:
