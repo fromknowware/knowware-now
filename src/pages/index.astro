@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
 import Disclosure from '../components/Disclosure.astro';
+import Book3D from '../components/Book3D.astro';
 import { ORDER_HREF, ORDER_CTA } from '../config';
 
 const DOMAINS = [
@@ -120,6 +121,14 @@ const QUOTES = [
         <a href="/the-81" class="kw-btn kw-btn--filled">Open the 81 →</a>
         <a href="/read" class="kw-btn">Read the preview →</a>
         <a href="/contribute" class="kw-btn">Contribute to Vol. II →</a>
+      </div>
+    </div>
+
+    <!-- 00 · The object — interactive 3D hardcover -->
+    <div class="kw-grid" style="margin-top:64px">
+      <span class="kw-grid-label" style="grid-column: 1 / span 3">00 · The object</span>
+      <div style="grid-column: 4 / span 9">
+        <Book3D />
       </div>
     </div>
 

@@ -1,0 +1,80 @@
+---
+// Interactive 3D hardcover of the book. Drop-in: <Book3D />.
+// Until three.js loads (lazily, near the viewport) and on Save-Data or no-WebGL, the flat cover stands in.
+interface Props { label?: string; caption?: string }
+const {
+  label = 'Hardcover · 6 × 9 in',
+  caption = 'Drag to turn it. Tap to open at the contents; fan the leaves to riffle through.',
+} = Astro.props;
+const id = 'book3d-' + Math.random().toString(36).slice(2, 8);
+---
+<figure class="kw-book3d" data-book3d data-wrap="/assets/00-slatted-interviews.png" data-state="poster">
+  <div class="kw-book3d-head mono" aria-hidden="true">
+    <span>THE OBJECT · {label.toUpperCase()}</span>
+    <span class="kw-book3d-fig">FIG · 3D</span>
+  </div>
+  <div class="kw-book3d-stage" data-stage tabindex="0" role="group"
+       aria-label="Knowware: Systems of Intelligence, by Khayyam Wakil. 3D book."
+       aria-describedby={`${id}-help`}>
+    <img class="kw-book3d-poster" src="/assets/01-slatted-interviews-cover.png" width="588" height="880"
+         alt="Front cover of Knowware: Systems of Intelligence by Khayyam Wakil: navy slats on cream, the word KNOWWARE set large."
+         decoding="async" loading="lazy" />
+  </div>
+  <div class="kw-cf-ctrl kw-book3d-ctrl" data-ctrl hidden role="group" aria-label="Book controls">
+    <button type="button" class="kw-cf-btn" data-act="open" aria-pressed="false">Open</button>
+    <button type="button" class="kw-cf-btn" data-act="fan" aria-pressed="false">Fan pages</button>
+    <span class="kw-cf-sp"></span>
+    <button type="button" class="kw-cf-btn kw-cf-link" data-act="front" aria-pressed="true">Front</button>
+    <button type="button" class="kw-cf-btn kw-cf-link" data-act="spine" aria-pressed="false">Spine</button>
+    <button type="button" class="kw-cf-btn kw-cf-link" data-act="back" aria-pressed="false">Back</button>
+  </div>
+  <figcaption id={`${id}-help`}>
+    {caption} <span class="sr-only">With the book focused, arrow keys turn it and Enter opens it.</span>
+    <span class="sr-only" data-live role="status" aria-live="polite"></span>
+  </figcaption>
+</figure>
+
+<script>
+  import '../scripts/book3d';
+</script>
+
+<style>
+  .kw-book3d {
+    margin: 0; background: var(--paper); border: 1px solid var(--rule);
+    max-width: 760px;
+  }
+  .kw-book3d-head {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid var(--rule);
+    font: 600 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; color: var(--sub);
+  }
+  .kw-book3d-fig { color: var(--signal-ink); }
+  .kw-book3d-stage {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    display: grid; place-items: center;
+    cursor: grab; touch-action: pan-y; outline: none;
+  }
+  .kw-book3d-stage:active { cursor: grabbing; }
+  .kw-book3d-stage:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: -2px; }
+  .kw-book3d-poster {
+    height: 80%; width: auto; max-width: 70%; object-fit: contain;
+    box-shadow: 0 18px 30px -18px rgba(0,0,0,.45), 0 1px 0 var(--rule);
+    transition: opacity .5s ease;
+  }
+  .kw-book3d-stage :global(.kw-book3d-canvas) {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  }
+  .kw-book3d[data-state="live"] .kw-book3d-poster { opacity: 0; }
+  .kw-book3d-ctrl { border-top: 1px solid var(--rule); padding-top: 10px; }
+  .kw-book3d figcaption {
+    margin: 0; padding: 4px 14px 12px;
+    font: 400 12.5px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--sub);
+  }
+  .kw-book3d-ctrl[hidden] + figcaption { border-top: 1px solid var(--rule); padding-top: 10px; }
+  @media (max-width: 600px) {
+    .kw-book3d-stage { aspect-ratio: 1 / 1; }
+    .kw-book3d-poster { height: 76%; }
+    /* Views drop to their own row rather than leaving one button stranded. */
+    .kw-book3d-ctrl .kw-cf-sp { flex-basis: 100%; height: 0; }
+  }
+</style>
