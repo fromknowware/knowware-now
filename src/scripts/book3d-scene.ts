@@ -221,18 +221,18 @@ export async function createBook(
   const pageEdgeV = edgeTexture(true, aniso);
   const pageEdgeH = edgeTexture(false, aniso);
   const paperFace = matte({ color: CREAM, roughness: 0.9 });
-  const block = new Mesh(new BoxGeometry(W - 0.06, H - 0.07, blockT), [
+  const block = new Mesh(new BoxGeometry(W - 0.02, H - 0.07, blockT), [
     matte({ map: pageEdgeV, roughness: 0.95 }), paperFace,
     matte({ map: pageEdgeH, roughness: 0.95 }), matte({ map: pageEdgeH, roughness: 0.95 }),
     paperFace, paperFace,
   ]);
-  block.position.set(-0.03 + 0.0, 0, -T / 2 + B + 0.003 + blockT / 2);
+  block.position.set(-0.01, 0, -T / 2 + B + 0.003 + blockT / 2);
   book.add(block);
   const blockTop = block.position.z + blockT / 2;
 
   // Contents page lies on top of the block.
   const contents = new Mesh(
-    new PlaneGeometry(W - 0.06, H - 0.07),
+    new PlaneGeometry(W - 0.02, H - 0.07),
     matte({ map: contentsTexture(aniso), roughness: 0.9 }),
   );
   contents.position.set(block.position.x, 0, blockTop + 0.0008);
@@ -250,7 +250,7 @@ export async function createBook(
   frontHinge.add(frontBoard);
 
   // Leaves: each hinged at the spine. Turned leaves stack in reverse order on the opened front board.
-  const LW = W - 0.07, LH = H - 0.08, SEG = 14;
+  const LW = W - 0.03, LH = H - 0.08, SEG = 14;
   const leafMats = [0, 1, 2].map((i) => matte({ map: leafTexture(aniso, 7 + i * 13), side: FrontSide, roughness: 0.92 }));
   const leafBackMats = [0, 1, 2].map((i) => matte({ map: leafTexture(aniso, 5 + i * 11), side: BackSide, roughness: 0.92 }));
   const epigraph = matte({ map: epigraphTexture(aniso), side: BackSide, roughness: 0.92 });
@@ -290,8 +290,20 @@ export async function createBook(
   const cur = { yaw: VIEW_YAW.front + 0.35, pitch: -0.05, cover: 0, shift: 0, dist: 12, fan: 0 };
   const tgt = { yaw: VIEW_YAW.front, pitch: -0.1 };
   let dragYaw = 0, dragPitch = 0;
-  let paused = false, visible = true, raf = 0, last = 0, t0 = performance.now(), settled = 0;
+  let paused = false, visible = true, raf = 0, last = 0, settled = 0;
   const rm = opts.reducedMotion;
+  // Scroll turn: as the figure crosses the viewport (0 = entering at the bottom, 1 = leaving at the top),
+  // the closed book turns 140° in all, from the spine, through the front, toward the fore-edge.
+  const SCROLL_SWEEP = MathUtils.degToRad(140);
+  let scrollP = 0.5;
+  function readScroll() {
+    const r = stage.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    scrollP = MathUtils.clamp((vh - r.top) / (vh + r.height), 0, 1);
+  }
+  const onScroll = () => { readScroll(); kick(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  readScroll();
 
   function leafTarget(i: number) {
     if (state.fan) return -Math.PI * (0.06 + 0.86 * Math.pow(i / (LEAVES - 1), 0.85));
@@ -338,17 +350,17 @@ export async function createBook(
     raf = 0;
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
-    const time = (now - t0) / 1000;
 
-    const sway = !rm && !paused && !state.open && dragYaw === 0 ? Math.sin(time * 0.45) * 0.16 : 0;
+    // Only the front view follows the page; Spine and Back hold still once chosen.
+    const scrollTurn = !rm && !paused && state.view === 'front' ? (0.5 - scrollP) * SCROLL_SWEEP : 0;
     // Closing, the cover waits for the last leaf to come home; opening, leaves wait for the cover.
     const minLeaf = leaves.reduce((m, l) => Math.min(m, l.angle), 0);
     const coverT = state.open || state.fan ? -Math.PI * 0.995 : (minLeaf < -0.05 ? minLeaf - 0.04 : 0);
     const openAmt = Math.min(1, -cur.cover / Math.PI);
-    const yawT = (state.open || state.fan ? 0 : tgt.yaw + sway) + dragYaw;
+    const yawT = (state.open || state.fan ? 0 : tgt.yaw + scrollTurn) + dragYaw;
     const pitchT = (state.open || state.fan ? -0.18 : tgt.pitch) + dragPitch;
 
-    cur.yaw = approach(cur.yaw, yawT, 3.2, dt);
+    cur.yaw = approach(cur.yaw, yawT, 2.2, dt);   // slow enough to trail the scroll a little
     cur.pitch = approach(cur.pitch, pitchT, 3.2, dt);
     cur.cover = approach(cur.cover, coverT, 3.0, dt);
     cur.shift = approach(cur.shift, (W / 2) * openAmt, 6, dt);
@@ -362,7 +374,7 @@ export async function createBook(
     let moving = Math.abs(cur.yaw - yawT) + Math.abs(cur.pitch - pitchT) + Math.abs(cur.cover - coverT) > 1e-3;
     leaves.forEach((l, i) => {
       // Leaves never turn past the cover while it is still opening.
-      const goal = Math.max(leafTarget(i), cur.cover + 0.03);
+      const goal = Math.max(leafTarget(i), Math.min(0, cur.cover + 0.03));
       l.angle = approach(l.angle, goal, l.rate, dt);
       if (Math.abs(l.angle - goal) > 1e-3) moving = true;
       l.pivot.rotation.y = l.angle;
@@ -379,8 +391,7 @@ export async function createBook(
     renderer.render(scene, camera);
 
     if (!moving) settled++; else settled = 0;
-    const idleSway = !rm && !paused && !state.open && !state.fan;
-    if (visible && (idleSway || settled < 3)) raf = requestAnimationFrame(frame);
+    if (visible && settled < 3) raf = requestAnimationFrame(frame);
   }
 
   const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -421,6 +432,7 @@ export async function createBook(
     dispose() {
       if (raf) cancelAnimationFrame(raf);
       mo.disconnect(); ro.disconnect();
+      window.removeEventListener('scroll', onScroll);
       scene.traverse((o) => {
         const m = o as Mesh;
         if (m.geometry) m.geometry.dispose();
