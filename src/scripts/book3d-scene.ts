@@ -183,6 +183,10 @@ export async function createBook(
   const rim = new DirectionalLight(0xdfe6ff, 0.8);
   rim.position.set(-6, 2, -4);
   scene.add(rim);
+  // The back cover needs its own key, or it reads grey beside the spine.
+  const backKey = new DirectionalLight(0xffffff, 2.2);
+  backKey.position.set(-3, 5, -8);
+  scene.add(backKey);
 
   const wrap = await new TextureLoader().loadAsync(opts.wrapUrl);
   wrap.colorSpace = SRGBColorSpace;
@@ -213,8 +217,13 @@ export async function createBook(
     coverEdge, matte({ map: wrapRegion(wrap, WRAP.spineL, WRAP.spineR) }),
     coverEdge, coverEdge, coverEdge, coverEdge,
   ]);
-  spine.position.set(-W / 2 - 0.01, 0, 0);
-  book.add(spine);
+  // The spine hinges at the back board. Opening, it folds flat behind the gutter (angle −π/2), so from behind
+  // the wrap reads on unbroken: back | spine | front.
+  const spineHinge = new Group();
+  spineHinge.position.set(-W / 2, 0, -T / 2);
+  spine.position.set(-0.01, 0, T / 2);
+  spineHinge.add(spine);
+  book.add(spineHinge);
 
   // Text block: slightly inset, paper edges on three sides.
   const blockT = T - 2 * B - 0.006;
@@ -240,13 +249,13 @@ export async function createBook(
 
   // Front board on a hinge at the spine. Pivot at z = 0 lands it flat beside the back board when open.
   const frontHinge = new Group();
-  frontHinge.position.set(-W / 2, 0, 0);
+  frontHinge.position.set(-W / 2, 0, T / 2);   // rides the free edge of the spine
   book.add(frontHinge);
   const frontBoard = new Mesh(new BoxGeometry(W, H, B), [
     coverEdge, coverEdge, coverEdge, coverEdge,
     matte({ map: wrapRegion(wrap, WRAP.spineR, WRAP.w) }), endpaper,
   ]);
-  frontBoard.position.set(W / 2, 0, T / 2 - B / 2);
+  frontBoard.position.set(W / 2, 0, -B / 2);
   frontHinge.add(frontBoard);
 
   // Leaves: each hinged at the spine. Turned leaves stack in reverse order on the opened front board.
@@ -335,7 +344,7 @@ export async function createBook(
 
   // Camera distance that fits the book (closed) or the spread (open), with margin.
   function fitDistance(openAmt: number, fanAmt: number) {
-    const ew = MathUtils.lerp(Math.max(W, T) * 1.25, W * 2.05, openAmt);
+    const ew = MathUtils.lerp(Math.max(W, T) * 1.25, W * 2.05 + T, openAmt);
     const eh = H * MathUtils.lerp(1.34, 1.14, openAmt);
     const vf = MathUtils.degToRad(camera.fov) / 2;
     const hf = Math.atan(Math.tan(vf) * camera.aspect);
@@ -363,12 +372,15 @@ export async function createBook(
     cur.yaw = approach(cur.yaw, yawT, 2.2, dt);   // slow enough to trail the scroll a little
     cur.pitch = approach(cur.pitch, pitchT, 3.2, dt);
     cur.cover = approach(cur.cover, coverT, 3.0, dt);
-    cur.shift = approach(cur.shift, (W / 2) * openAmt, 6, dt);
+    cur.shift = approach(cur.shift, ((W + T) / 2) * openAmt, 6, dt);
     cur.fan = approach(cur.fan, state.fan ? 1 : 0, 3.0, dt);
     cur.dist = approach(cur.dist, fitDistance(openAmt, cur.fan), 3.0, dt);
 
     root.rotation.set(cur.pitch, cur.yaw, 0);
     book.position.x = cur.shift;
+    const fold = (Math.PI / 2) * openAmt;
+    spineHinge.rotation.y = -fold;
+    frontHinge.position.set(-W / 2 - T * Math.sin(fold), 0, -T / 2 + T * Math.cos(fold));
     frontHinge.rotation.y = cur.cover;
 
     let moving = Math.abs(cur.yaw - yawT) + Math.abs(cur.pitch - pitchT) + Math.abs(cur.cover - coverT) > 1e-3;
@@ -384,7 +396,7 @@ export async function createBook(
 
     const sw = MathUtils.lerp(W * 1.35, W * 2.5, openAmt);
     shadow.scale.set(sw, MathUtils.lerp(T * 3.2, 0.9, openAmt), 1);
-    shadow.position.x = cur.shift - (W / 2) * openAmt;
+    shadow.position.x = cur.shift - ((W + T) / 2) * openAmt;
 
     camera.position.set(0, 0.15, cur.dist);
     camera.lookAt(0, 0, 0);
