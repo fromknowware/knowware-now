@@ -12,16 +12,20 @@
 // A row the audit marked HELD (class c: its subject was cut from the rewritten chapter) is skipped, not forced
 // in; the author decides whether it is redrawn or removed. MANUSCRIPT_REF=<branch> reads another ref.
 //
-// Output (commit both): public/figures/<chapter>/<slug>.svg (cropped to the drawing) and src/content/figures.json.
+// Drawing: the manuscript repo ships each figure's precomputed geometry (diagrams/model/<slug>.json: positions, link paths, outlined
+// type; made by _meta/tools/render-figures.mjs) and the pure assembler that turns it into SVG. This script vendors the assembler as
+// src/scripts/figure-draw.js and draws every static figure from the model, so the site, the interactive player and the book can
+// never disagree about layout.
+//
+// Output (commit all): public/figures/<chapter>/<slug>.svg (colour on white: the no-JS fallback and the "static image" link),
+// src/scripts/figure-draw.js, and src/content/figures.json. figures.json also carries each figure's graph (nodes, links, loops)
+// and its slimmed model for the interactive version (src/scripts/causal-figure.js), which the loader embeds in the gated chapter
+// HTML. Figures listed in HAND_EDITED stay static.
 // The loader (src/loaders/manuscript.ts) inserts each figure after the paragraph that starts with `after`.
-// Cropping measures each drawing in headless Chrome (CHROME=/path/to/chrome to override).
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'https://raw.githubusercontent.com/fromknowware/systems-intelligence';
@@ -29,10 +33,13 @@ const REF = process.env.MANUSCRIPT_REF || 'main';
 const ORIGINAL_TEXT_REF = '4fdfeb68'; // the commit the placement files were written against
 const CHAPTERS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', 'X'];
 const idOf = (c) => (c === 'X' ? 'x' : c);
-const PAD = 28;
 
 // Paragraph starts (first words) for a figure whose anchor no longer resolves. Empty since the 2026-10-19 audit.
 const OVERRIDES = {};
+
+// Figures whose committed SVG was edited by hand (3.5 AlphaGo, simplified 2026-11-09, commit 5341fe7). Sync leaves their
+// SVG alone and does not give them an interactive version, which would redraw the full graph over the author's design.
+const HAND_EDITED = new Set(['03/04-alphago-three-networks']);
 
 const STOP = new Set('the a an of to and in that is it for as with on by or be are this their its not from at which can we you they what how more than into when if but has have was were will would about also'.split(' '));
 const words = (s) => (s.replace(/[*_`]/g, '').toLowerCase().replace(/’/g, "'").match(/[a-z0-9]+/g) ?? []);
@@ -110,42 +117,40 @@ function describe(g) {
   return parts.join(' ');
 }
 
-// Measure each drawing in headless Chrome so the crop follows what is really drawn.
-function measure(svgs) {
-  const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  if (!existsSync(chrome)) return null;
-  const dir = mkdtempSync(join(tmpdir(), 'kw-figs-'));
-  const page = join(dir, 'm.html');
-  const body = svgs.map((s, i) => `<div id="s${i}">${s.replace(/^<\?xml[^>]*\?>/, '')}</div>`).join('');
-  const script = `<script>
-    const out = {};
-    document.querySelectorAll('div[id^=s]').forEach((d) => {
-      const svg = d.querySelector('svg');
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      [...svg.children].filter((c) => c.tagName !== 'defs').forEach((c) => g.appendChild(c));
-      svg.appendChild(g);
-      const b = g.getBBox();
-      out[d.id] = [b.x, b.y, b.width, b.height];
-    });
-    document.title = JSON.stringify(out);
-  </script>`;
-  return writeFile(page, `<!doctype html><meta charset="utf-8">${body}${script}`).then(() => {
-    const dom = execFileSync(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=4000', '--dump-dom', `file://${page}`], { maxBuffer: 64 * 1024 * 1024, encoding: 'utf8' });
-    const m = dom.match(/<title>(.*?)<\/title>/s);
-    return m ? JSON.parse(m[1].replace(/&quot;/g, '"')) : null;
-  });
-}
+// Outlined type is ~97% of a model's bytes. For the player, rewrite each outline as relative commands at 0.1-unit precision
+// (a tenth of a pixel in the 520-wide column), tracking the rounded position so error never accumulates, and drop zero-length
+// segments. The static files keep the full-precision outlines.
+const compact = (d) => {
+  const q = (v) => Math.round(v * 10);
+  const num = (t) => { const a = String(t / 10).replace(/^(-?)0\./, '$1.'); return a; };
+  let cx = 0, cy = 0, out = '';
+  const emit = (cmd, nums) => { out += cmd + nums.reduce((acc, t, i) => acc + (i && t >= 0 ? ' ' : '') + num(t), ''); };
+  for (const [, cmd, args] of d.matchAll(/([MLQCZ])([^MLQCZ]*)/g)) {
+    const v = (args.match(/-?[\d.]+/g) || []).map(Number);
+    if (cmd === 'Z') { out += 'z'; continue; }
+    const abs = v.map((x, i) => q(x)), rel = abs.map((x, i) => x - (i % 2 ? cy : cx));
+    if (cmd === 'M') { emit('m', rel); cx = abs[0]; cy = abs[1]; continue; }
+    const pts = []; for (let i = 0; i < abs.length; i += 2) pts.push([abs[i], abs[i + 1]]);
+    if (cmd === 'L' && pts[0][0] === cx && pts[0][1] === cy) continue;
+    // later points are relative to the segment start, as SVG requires
+    const r = []; pts.forEach(([x, y]) => r.push(x - cx, y - cy));
+    emit(cmd.toLowerCase(), r); cx = pts.at(-1)[0]; cy = pts.at(-1)[1];
+  }
+  return out;
+};
+// The geometry the interactive player needs, without the strings it already has from the graph (labels, descriptions).
+const slim = (m) => ({
+  w: m.w, h: m.h,
+  nodes: m.nodes.map(({ id, category, latent, x, y, r, rx, ry, text, tag }) => ({ id, category, latent, x, y, ...(latent ? { rx, ry, tag: compact(tag) } : { r }), text: compact(text) })),
+  edges: m.edges.map(({ i, from, to, kind, delay, segA, segB, head, badge, ticks, pulse }) => ({ i, from, to, kind, delay, segA, ...(segB ? { segB } : {}), head, ...(badge ? { badge } : {}), ...(ticks ? { ticks } : {}), pulse })),
+  loops: m.loops.map(({ type, nodes, x, y, tag, text }) => ({ type, nodes, x, y, tag, text: compact(text) })),
+});
+const attr = (svg, k) => Number(svg.match(new RegExp(`<svg[^>]*\\s${k}="([\\d.]+)"`))?.[1]);
 
-function crop(svg, box, title) {
-  const [bx, by, bw, bh] = box;
-  const x = Math.floor(bx - PAD), y = Math.floor(by - PAD), w = Math.ceil(bw + PAD * 2), h = Math.ceil(bh + PAD * 2);
-  const inner = svg.replace(/^<\?xml[^>]*\?>\s*/, '').replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-  const fonts = inner.replace(/font-family="Barlow Condensed,sans-serif"/g, `font-family="'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif"`);
-  return {
-    w, h,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}"><title>${title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>${fonts}</svg>\n`,
-  };
-}
+// Vendor the assembler first, then draw with exactly that copy.
+const ASSEMBLER = join(ROOT, 'src/scripts/figure-draw.js');
+await writeFile(ASSEMBLER, `// VENDORED by scripts/sync-figures.mjs from the manuscript repo (_meta/tools/figures/assemble.mjs @ ${REF}). Do not edit here;\n// change it in the manuscript and re-run the sync. Pure: model in, SVG string out; no fonts, no measuring.\n` + await get(`${REPO}/${REF}/_meta/tools/figures/assemble.mjs`));
+const draw = await import(`${pathToFileURL(ASSEMBLER).href}?v=${Date.now()}`);
 
 const figures = {};
 const report = [];
@@ -161,22 +166,16 @@ for (const c of CHAPTERS) {
     const hit = resolve(row, current, originalLines);
     if (!hit) { report.push(`UNPLACED ${row.label}  ${row.anchor.slice(0, 90)}`); continue; }
     const short = row.slug.replace(/^ch\d+-/, '');
-    let graph;
-    try { graph = JSON.parse(await get(`${dirBase}/diagrams/graph/${row.slug}.json`)); }
-    catch { graph = JSON.parse(await get(`${dirBase}/diagrams/graph/${short}.json`)); }
-    const svg = await get(`${dirBase}/diagrams/svg/${row.slug}.svg`);
-    staged.push({ c, row, hit, graph, svg, para: current[hit.i] });
+    const hand = HAND_EDITED.has(`${idOf(c)}/${short}`);
+    let graph, model = null;
+    const fetchBoth = async (name) => { graph = JSON.parse(await get(`${dirBase}/diagrams/graph/${name}.json`)); if (!hand) model = JSON.parse(await get(`${dirBase}/diagrams/model/${name}.json`)); };
+    try { await fetchBoth(row.slug); } catch { await fetchBoth(short); }
+    staged.push({ c, row, hit, graph, model, hand, para: current[hit.i] });
     report.push(`place  ${row.label}  #${hit.i}  ${hit.how}  ${stripMd(current[hit.i]).slice(0, 60)}`);
   }
 }
 
-const boxes = (await measure(staged.map((s) => s.svg))) ?? {};
-for (const [k, s] of staged.entries()) {
-  const box = boxes[`s${k}`] ?? [0, 0, 1280, 950];
-  const id = idOf(s.c);
-  const out = crop(s.svg, box, s.graph.title);
-  s.out = out; s.id = id;
-}
+for (const s of staged) s.id = idOf(s.c);
 
 // Number figures in reading order within each chapter (the source labels disagree with the text order in places).
 for (const c of CHAPTERS) {
@@ -187,12 +186,23 @@ for (const c of CHAPTERS) {
   for (const [n, s] of list.entries()) {
     const label = `${c === 'X' ? 'X' : Number(c)}.${n + 1}`;
     const slug = s.row.slug.replace(/^ch\d+-/, '');
-    await writeFile(join(ROOT, 'public/figures', id, `${slug}.svg`), s.out.svg);
+    const hand = s.hand;
+    const file = join(ROOT, 'public/figures', id, `${slug}.svg`);
+    if (!hand) await writeFile(file, draw.svg(s.model, { theme: 'color', title: s.graph.title }) + '\n');
+    const dims = hand ? { width: attr(await readFile(file, 'utf8'), 'width'), height: attr(await readFile(file, 'utf8'), 'height') } : { width: s.model.w, height: s.model.h };
+    const g = s.graph;
     figures[id].push({
       label,
       src: `/figures/${id}/${slug}.svg`,
-      width: s.out.w,
-      height: s.out.h,
+      // The graph the interactive version draws from. It lives in figures.json (and so in the gated chapter HTML), not in public/,
+      // so figure descriptions and summaries stay behind the reader gate like the chapter text they paraphrase.
+      ...(hand ? {} : { graph: {
+        title: g.title, identifiability: g.identifiability,
+        nodes: g.nodes.map(({ id, label, description, category, is_latent }) => ({ id, label, description, category, is_latent: !!is_latent })),
+        edges: g.edges.map(({ from, to, polarity, description, has_delay, is_confounding }) => ({ from, to, polarity, description, has_delay: !!has_delay, is_confounding: !!is_confounding })),
+        loops: (g.loops ?? []).map(({ type, label, nodes, minus_count }) => ({ type, label, nodes, minus_count })),
+      }, model: slim(s.model) }),
+      ...dims,
       title: s.graph.title,
       caption: s.graph.summary,
       alt: describe(s.graph),
