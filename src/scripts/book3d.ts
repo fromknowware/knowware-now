@@ -30,7 +30,7 @@ function mount(fig: HTMLElement) {
     try {
       const { createBook } = await import('./book3d-scene');
       book = await createBook(stage!, {
-        wrapUrl: fig.dataset.wrap || '/assets/00-slatted-interviews.png',
+        wrapUrl: fig.dataset.wrap || '/assets/00-slatted-interviews.png?v=2',
         reducedMotion: reduce.matches,
         onReady: () => { fig.dataset.state = 'live'; },
         onChange: (s) => {
