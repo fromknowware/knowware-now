@@ -22,6 +22,7 @@ export const STILL_PHASE: Record<string, number> = {
   'waymo-recall-law-enforcement-hand-gestures': 0.66,
   'hex-pm-ai-agent-ran-against-production': 0.45,
   'pearson-temporary-moderation-trigger-14-years': 0.5,
+  'nsa-network-outage-php-patching': 0.72,
 };
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -675,6 +676,30 @@ const pearsonCheck: Scene = (g, t) => {
   missing(g, 50, 200);
 };
 
+// A bulletin says patch now or go offline; systems everywhere go down and come back; one classified network does not.
+const nsaPatching: Scene = (g, t) => {
+  const { p } = g;
+  box(g, 20, 40, 128, 40, { stroke: p.ink, px: 1.5 });
+  text(g, 'patch immediately', 84, 58, { align: 'center', color: p.ink, weight: 600 });
+  text(g, 'or take offline', 84, 72, { align: 'center' });
+  text(g, 'CISA, Oct 21', 20, 30, { color: p.ink });
+  for (let i = 0; i < 12; i++) {
+    const x = 200 + (i % 4) * 46;
+    const y = 36 + Math.floor(i / 4) * 34;
+    const at = 0.1 + hash(i + 41) * 0.45;
+    const down = ss(at, at + 0.04, t) * (1 - ss(at + 0.12, at + 0.16, t));
+    box(g, x - 9, y - 9, 18, 18, { fill: p.ink, a: 0.85 * (1 - 0.8 * down), stroke: down > 0.5 ? p.sub : undefined, px: 1, dash: down > 0.5 ? [2, 2] : undefined });
+    pulse(g, 150, 60, x - 10, y, g.sec * 0.3 + hash(i), p.accent, 0.5 * (1 - ss(0.6, 0.7, t)), 1.6);
+  }
+  text(g, 'patched, back up', 270, 152, { align: 'center', a: ss(0.3, 0.4, t) });
+  const nsaDown = ss(0.5, 0.55, t);
+  box(g, 220, 172, 104, 28, { stroke: nsaDown > 0.5 ? p.accent : p.ink, px: 2, dash: nsaDown > 0.5 ? [4, 3] : undefined, fill: p.ink, a: 1 - 0.85 * nsaDown });
+  text(g, 'NSA network', 272, 190, { align: 'center', color: nsaDown > 0.5 ? p.accent : p.paper, weight: 600 });
+  text(g, 'not back up "as expected"', 272, 220, { align: 'center', color: p.accent, weight: 600, a: ss(0.6, 0.68, t) });
+  text(g, 'Nov 17', 340, 190, { color: p.ink, a: nsaDown });
+  missing(g, 60, 196);
+};
+
 // Any story without its own scene: two systems exchange signals, a third thing is missing.
 const generic: Scene = (g) => {
   const { p } = g;
@@ -706,6 +731,7 @@ const SCENES: Record<string, Scene> = {
   'hex-pm-ai-agent-ran-against-production': hexAgent,
   'group-ib-ai-agent-54-hours-financial-company': groupIbAgent,
   'pearson-temporary-moderation-trigger-14-years': pearsonCheck,
+  'nsa-network-outage-php-patching': nsaPatching,
 };
 
 // ---------------------------------------------------------------- runtime

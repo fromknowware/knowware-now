@@ -77,6 +77,8 @@ any other entry, but leaves it out of the index, its page, its card, the feed, t
   already committed and merged to `main`.
 - The deploy log lists what is held: `stories: 1 scheduled, not released yet: <slug> (<date>)`.
 - To preview a release before its day: `STORIES_TODAY=2026-12-01 npx astro build`.
+- To preview draft entries locally (pages, diagrams, GIFs and cards): `STORIES_PREVIEW_DRAFTS=1 npx astro build --outDir .cache/dist-preview`,
+  then serve that folder. The switch refuses to run on CI, so drafts cannot reach a deploy.
 - The repository is public, so a scheduled entry can be read on GitHub before it goes live.
   Keep anything that must stay quiet out of `main` until its day.
 - GitHub can pause scheduled workflows on a repository with no activity for 60 days. If a
