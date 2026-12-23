@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import { AUTHOR, PUBLISHER, PUBLISHER_DESCRIPTOR, BOOK_TITLE, SITE_URL, CONTACT_EMAIL } from '../config';
+
+const PAGE_URL = `${SITE_URL}/libraries`;
+const DEED = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
+const REPO = 'https://github.com/fromknowware/systems-intelligence';
+const DESCRIPTION =
+  'The text is open. The official edition is the book as a finished object: citable, durable, accessible. What is free, what is for sale, how it was written, how to evaluate it.';
+const EVAL_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Library or course evaluation')}`;
+
+// No Offer and no isbn on purpose: there is no checkout and no ISBN yet (see scripts/verify-build.mjs).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'For libraries and universities',
+  url: PAGE_URL,
+  inLanguage: 'en',
+  about: {
+    '@type': 'Book',
+    name: BOOK_TITLE,
+    author: { '@type': 'Person', name: AUTHOR },
+    publisher: { '@type': 'Organization', name: PUBLISHER },
+    license: DEED,
+  },
+};
+---
+<Base title="For libraries and universities" description={DESCRIPTION} canonical={PAGE_URL}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="kw-section">
+    <p class="kw-label">Libraries and universities</p>
+    <h1 class="kw-h2">The text is open. The edition is the book.</h1>
+    <p class="kw-body lib-lede">
+      Read it, teach with it and lend it for free. What a library buys is the finished object: a citable edition, a durable copy, and files made to be read by everyone.
+    </p>
+  </section>
+
+  <section class="kw-section lib-body" data-kw-read>
+    <h2 class="kw-h3">The book</h2>
+    <p class="kw-body">
+      <em>{BOOK_TITLE}</em>, by {AUTHOR}, published by {PUBLISHER} ({PUBLISHER_DESCRIPTOR}). It is about the layer of knowing between people and machines: what the work is for, what the context is, and who answers for the result. Nine chapters and a capstone, about 60 causal diagrams, about 350 pages.
+    </p>
+    <p class="kw-body">
+      It is written for readers and courses in systems science and cybernetics, AI and society, science and technology studies, human-computer interaction, organization studies and design.
+    </p>
+
+    <h2 class="kw-h3">What you can do without asking</h2>
+    <p class="kw-body">
+      The chapters, front and back matter and diagrams are licensed under
+      <a rel="license" href={DEED}>CC BY-NC-SA 4.0</a>. For non-commercial purposes and with credit you may read, share, assign, put on course reserve, lend, catalogue, archive and mirror the open text, and translate or adapt it under the same license. No permission and no fee.
+      <a href="/license">What that means in full</a>, and <a href={REPO}>the source</a>.
+    </p>
+
+    <h2 class="kw-h3">The official editions</h2>
+    <p class="kw-body lib-status">
+      In preparation. The first print run is planned for 2027. ISBNs, listing dates and prices will appear here and on the vendors' records when they exist.
+    </p>
+    <dl class="lib-dl">
+      <dt>Hardcover</dt>
+      <dd>6 by 9 inches, about 350 pages. Fixed pagination for citation, a durable binding, its own ISBN and a Library of Congress control number. Sold through library vendors.</dd>
+      <dt>Accessible digital edition</dt>
+      <dd>EPUB 3 with accessibility metadata, alternative text and a long description for every figure, and a conformance statement published with it. Perpetual access through library platforms, and a campus license on request.</dd>
+    </dl>
+    <p class="kw-body">
+      The name, cover and logos, and the design and typesetting of the official editions, are not licensed. Institutional licenses are being set up. If your library or department wants to be first, or needs something particular, write to
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The <a href="/order#waitlist">first-run list</a> is open to anyone.
+    </p>
+
+    <h2 class="kw-h3">How it was written</h2>
+    <p class="kw-body">
+      The book contains 81 voices. Each is a synthesis of a named person's published work, developed in conversation between the author and an AI system, then selected and edited by the author. They are not interviews, quotations or statements by those people, and six are composites of a public role rather than real individuals. The rest of the book was written by the author and edited with AI assistance. We say so on every vendor's disclosure field, so library catalogues can show it.
+    </p>
+    <p class="kw-body">
+      The people named can ask for a correction or removal at <a href="/corrections">/corrections</a>. The method is on <a href="/method">/method</a> and the editorial rules on <a href="/rules">/rules</a>.
+    </p>
+
+    <h2 class="kw-h3">Accessibility</h2>
+    <p class="kw-body">
+      The figures already carry text descriptions on this site. The digital edition is built to EPUB Accessibility 1.1 and checked with Ace by DAISY, EPUBCheck and a screen reader. We will publish the result as a conformance statement rather than a promise. If you need a particular format or a statement for procurement, ask.
+    </p>
+
+    <h2 class="kw-h3">For catalogers</h2>
+    <p class="kw-body">
+      ISBNs, the Library of Congress control number, subject and classification codes, and a MARC record on request will be listed here when the editions have identifiers. Subjects: Cybernetics; System theory; System analysis; Artificial intelligence, Social aspects.
+    </p>
+
+    <h2 class="kw-h3">Evaluate it</h2>
+    <p class="kw-body">
+      Review and exam copies of the hardcover will be available to librarians, selectors and instructors once it is printed. Tell us your institution and the course or collection. The free chapter previews are at <a href="/read">/read</a>; the full chapters are free for one email.
+    </p>
+
+    <p class="lib-actions">
+      <a class="kw-btn kw-btn--filled" href={EVAL_HREF}>Ask about a review copy →</a>
+      <a class="kw-btn" href="/license">The license in plain words →</a>
+      <a class="kw-btn" href="/read/01">Read Chapter 1 free →</a>
+    </p>
+
+    <p class="kw-body lib-fine">
+      This page describes planned editions in plain words. It makes no promise about dates or prices. The license text governs the open text: <a href={DEED}>deed</a> and <a href={`${DEED}legalcode`}>legal code</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .lib-lede { max-width: 56ch; margin-top: 16px; }
+  .lib-body { max-width: 680px; }
+  .lib-body :global(h2) { margin-top: 40px; }
+  .lib-body :global(h2:first-child) { margin-top: 0; }
+  .lib-status { color: var(--sub); }
+  .lib-dl { margin: 12px 0 16px; font-size: 16px; line-height: 1.6; }
+  .lib-dl dt { font-weight: 700; margin-top: 16px; }
+  .lib-dl dd { margin: 4px 0 0; }
+  .lib-fine { margin-top: 32px; font-size: 14px; color: var(--sub); }
+  .lib-body a:not(.kw-btn) { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .lib-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2em; }
+  .lib-actions .kw-btn { text-decoration: none; }
+  .lib-actions .kw-btn--filled { color: #EDEEE4; }
+  .lib-actions .kw-btn:not(.kw-btn--filled) { color: var(--ink); }
+  .lib-actions .kw-btn:not(.kw-btn--filled):hover { color: var(--bg); }
+</style>
