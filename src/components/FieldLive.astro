@@ -1,7 +1,7 @@
 ---
-// The cover field, made disturbable. Drag it and the stripes bend; with feedback on, the signal
-// line senses the error and the stripes are brought back. With feedback off, they stay bent.
-// Without JS the plain <Field> below is the whole component.
+// The cover field, made disturbable, telling the site's argument in three presses. The blue line
+// is the purpose. 1: hardware is hit and stays hit. 2: software snaps back to what was written.
+// 3: the purpose moves, and knowware moves with it. Without JS the plain <Field> is the whole thing.
 import Field from './Field.astro';
 import '../styles/field-live.css';
 
@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { height = '360px', sigTop = '41%' } = Astro.props;
+const STEPS = ['Hardware', 'Software', 'Knowware'];
 ---
 <div class="kw-live" data-field-live>
   <div class="kw-live-stage">
@@ -18,13 +19,14 @@ const { height = '360px', sigTop = '41%' } = Astro.props;
     <canvas class="kw-live-canvas" aria-hidden="true"></canvas>
   </div>
   <div class="kw-live-bar" hidden>
-    <span class="kw-live-cell kw-live-hint">Drag the field</span>
-    <span class="kw-live-cell kw-live-err" aria-hidden="true">Error <b data-err>000</b></span>
-    <button type="button" class="kw-live-cell kw-live-btn" data-disturb>Disturb</button>
-    <button type="button" class="kw-live-cell kw-live-btn" data-feedback aria-pressed="true">
-      Feedback<span aria-hidden="true" data-state>: on</span>
-    </button>
-    <span class="sr-only" aria-live="polite" data-status></span>
+    <div class="kw-live-steps" role="group" aria-label="Three steps">
+      {STEPS.map((name, i) => (
+        <button type="button" class="kw-live-cell kw-live-btn" data-step={i + 1}>
+          <span aria-hidden="true">{i + 1}</span>{name}
+        </button>
+      ))}
+    </div>
+    <p class="kw-live-cell kw-live-say" aria-live="polite" data-caption>Drag the stripes. Then press one, two, three.</p>
   </div>
 </div>
 
@@ -32,34 +34,58 @@ const { height = '360px', sigTop = '41%' } = Astro.props;
   import { createFields } from '../scripts/field-engine';
 
   document.querySelectorAll<HTMLElement>('[data-field-live]').forEach((root) => {
-    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
-    const errOut = $('[data-err]');
-    const stateOut = $('[data-state]');
-    const status = $('[data-status]');
-    const feedbackBtn = $<HTMLButtonElement>('[data-feedback]');
-    let feedback = true;
+    const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+    const bar = root.querySelector<HTMLElement>('.kw-live-bar')!;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-step]');
+    let timer = 0;
 
     root.classList.add('is-live');
-    $('.kw-live-bar').hidden = false;
+    bar.hidden = false;
 
+    // it starts as hardware: whatever you do to it stays done
     const fields = createFields(
-      [{ stage: $('.kw-live-stage'), feedback, onError: (px) => { errOut.textContent = String(px).padStart(3, '0'); } }],
+      [{ stage: root.querySelector<HTMLElement>('.kw-live-stage')!, feedback: false, label: 'The purpose' }],
       { intro: true },
     );
+    fields.setLayer(false, false);
 
-    $('[data-disturb]').addEventListener('click', () => {
-      fields.disturb();
-      status.textContent = feedback
-        ? 'Field disturbed. Feedback is correcting it.'
-        : 'Field disturbed. Feedback is off, so it stays bent.';
-    });
+    const steps: Record<string, () => string> = {
+      1() {
+        fields.reset();
+        fields.setLayer(false, false);
+        fields.disturb();
+        return 'Hardware executes. Hit it and it stays hit.';
+      },
+      2() {
+        const snapBack = () => fields.setLayer(true, false);
+        // with nothing out of place there would be nothing to see, so hit it first
+        if (fields.bent()) snapBack();
+        else {
+          fields.setLayer(false, false);
+          fields.disturb();
+          timer = window.setTimeout(snapBack, 750);
+        }
+        return fields.moved()
+          ? 'Software instructs. Back to what was written, though the purpose has moved.'
+          : 'Software instructs. Back to what was written.';
+      },
+      3() {
+        fields.setLayer(true, true);
+        fields.changeWorld();
+        return 'Knowware knows why. The purpose moved, so it moved.';
+      },
+    };
 
-    feedbackBtn.addEventListener('click', () => {
-      feedback = !feedback;
-      feedbackBtn.setAttribute('aria-pressed', String(feedback));
-      stateOut.textContent = feedback ? ': on' : ': off';
-      status.textContent = feedback ? 'Feedback on. The field returns to rest.' : 'Feedback off.';
-      fields.setFeedback(feedback);
-    });
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      window.clearTimeout(timer);
+      const step = button.dataset.step!;
+      caption.textContent = steps[step]();
+      buttons.forEach((b) => {
+        // each layer is added to the ones before it
+        b.classList.toggle('is-reached', b.dataset.step! <= step);
+        if (b === button) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+      });
+    }));
   });
 </script>

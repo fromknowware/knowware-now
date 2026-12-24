@@ -28,7 +28,7 @@ import { AUTHOR, PUBLISHER, PUBLISHER_DESCRIPTOR, SITE_URL } from '../config';
     </p>
     <p class="kw-body" style="margin-top:16px">
       The bar-field that appears on the cover and throughout the site is a generative CSS rendering of the physical book's printed field — two <code>repeating-linear-gradient</code>s, no images.
-      The signal line (blue) draws in on load via a single CSS animation.
+      The signal line (blue) draws in on load. On the cover and the method page a small script of our own redraws the field on a canvas so it can be disturbed; without JavaScript the cover keeps the CSS field.
     </p>
 
     <h2 class="kw-h3" style="margin-top:40px">Third-party resources</h2>
