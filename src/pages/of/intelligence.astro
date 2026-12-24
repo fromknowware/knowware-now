@@ -1,9 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import Field from '../components/Field.astro';
-import Disclosure from '../components/Disclosure.astro';
-import Book3D from '../components/Book3D.astro';
-import { ORDER_HREF, ORDER_CTA } from '../config';
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Book3D from '../../components/Book3D.astro';
+import { ORDER_HREF, ORDER_CTA, HOME_URL } from '../../config';
 
 const DOMAINS = [
   { label: 'AI',          code: 'AI',  color: 'oklch(0.88 0.09 20)'  },
@@ -40,7 +40,7 @@ const QUOTES = [
   { q: 'Essential, and a little frightening.',                           attr: 'Y. Park',   role: 'editor',     col: '3 / span 7' },
 ];
 ---
-<Base>
+<Base canonical={HOME_URL}>
 
   <!-- Masthead strip — ISSUE / VOL / PRINT / PAGES / VOICES / CLOCK -->
   <div class="kw-masthead">

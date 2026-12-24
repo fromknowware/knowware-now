@@ -42,7 +42,7 @@ const UA = {
 const DEFAULT_DEVICES = ['iphone-se-1', 'android-s', 'iphone-se', 'iphone-14', 'phone-large', 'landscape', 'tablet'];
 
 export const PAGES = [
-  '/', '/the-81', '/voices/01', '/voices/42', '/voices/81',
+  '/of/intelligence', '/the-81', '/voices/01', '/voices/42', '/voices/81',
   '/read', '/read/01', '/read/x', '/read/01/full',
   '/method', '/definition', '/stories', '/stories/knight-capital-2012',
   '/stories/anthropic-agentic-misalignment-simulation',
@@ -319,7 +319,7 @@ export async function main(argv = process.argv) {
           }
           if (opt.shots) {
             fs.mkdirSync(opt.shots, { recursive: true });
-            const name = `${url === '/' ? 'home' : url.replace(/^\//, '').replace(/\//g, '_')}-${dev}`;
+            const name = `${url === '/of/intelligence' ? 'home' : url.replace(/^\//, '').replace(/\//g, '_')}-${dev}`;
             await page.evaluate(() => window.scrollTo(0, 0));
             const h = await page.evaluate(() => Math.min(document.documentElement.scrollHeight, 12000));
             for (let y = 0, i = 1; y < h; y += opt.sliceH, i++) {

@@ -3,7 +3,7 @@
 // llms.txt. `voices: true` marks pages whose text may include synthesized
 // lines attributed to real people; their .md carries the disclosure.
 export const MARKDOWN_PAGES = [
-  { path: '/',           file: 'index.md',      label: 'Home',                  voices: true  },
+  { path: '/of/intelligence', file: 'index.md',      label: 'Home',                  voices: true  },
   { path: '/definition', file: 'definition.md', label: 'Definition of knowware', voices: false },
   { path: '/systems-of-intelligence', file: 'systems-of-intelligence.md', label: 'Systems of intelligence: two meanings', voices: false },
   { path: '/old-link', file: 'old-link.md', label: 'If you followed an old link', voices: false },

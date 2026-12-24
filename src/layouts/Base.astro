@@ -3,7 +3,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import '../styles/kw.css';
-import { SITE_NAME, SITE_TAGLINE, SITE_SUBTITLE, SITE_URL, PUBLISHER, PUBLISHER_DESCRIPTOR, OG_IMAGE, ORDER_HREF, ORDER_CTA, PRICE_SAVING } from '../config';
+import { SITE_NAME, SITE_TAGLINE, SITE_SUBTITLE, SITE_URL, HOME_PATH, HOME_URL, PUBLISHER, PUBLISHER_DESCRIPTOR, OG_IMAGE, ORDER_HREF, ORDER_CTA, PRICE_SAVING } from '../config';
 import { bookNode } from '../lib/book-jsonld';
 import { markdownHrefFor } from '../lib/markdown-pages.mjs';
 
@@ -28,23 +28,22 @@ const {
 } = Astro.props;
 
 const pageTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE} ${SITE_SUBTITLE}`;
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
-
 const path = Astro.url.pathname;
+const isHome = path.replace(/\/$/, '') === HOME_PATH;
+const canonicalUrl = canonical ?? (isHome ? HOME_URL : new URL(path, SITE_URL).toString());
 // Every indexable page gets its own card at /og/<path>.png, written after the build by
 // integrations/social-cards.mjs from this page's own title and description. A page that brings its
 // own image (stories) keeps it; the home page keeps the cover; noindex pages keep the generic image.
-const autoCard = ogImage === undefined && !noindex && path !== '/';
+const autoCard = ogImage === undefined && !noindex && !isHome;
 const resolvedOg = ogImage ?? (autoCard ? `${SITE_URL}/og${path.replace(/\/$/, '')}.png` : OG_IMAGE);
 const resolvedOgAlt = ogImageAlt ?? (autoCard ? `Knowware: ${title ?? SITE_TAGLINE}` : `${SITE_NAME} — ${SITE_TAGLINE}`);
 const markdownHref = markdownHrefFor(path);
 function isActive(href: string) {
-  if (href === '/') return path === '/';
   return path === href || path.startsWith(href + '/');
 }
 
 const NAV = [
-  { href: '/',           num: '01', label: 'Index'      },
+  { href: HOME_PATH,    num: '01', label: 'Index'      },
   { href: '/the-81',     num: '02', label: 'The 81'     },
   { href: '/read',       num: '03', label: 'Manuscript' },
   { href: '/contribute', num: '04', label: 'Contribute' },
@@ -132,7 +131,7 @@ const current = NAV.find((n) => isActive(n.href));
 
 <!-- Nav -->
 <nav class="kw-nav-shell" id="kw-nav" aria-label="Site">
-  <a href="/" class="kw-nav-logo">
+  <a href={HOME_PATH} class="kw-nav-logo">
     <span class="kw-dot"></span>
     <span class="kw-nav-logo-text">Knowware</span>
   </a>

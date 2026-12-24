@@ -148,7 +148,7 @@ check('llms.txt does not claim the pre-order is open while it is not', checkoutO
 
 // 6b. While there is no checkout, nothing links to a pre-order that does not exist.
 const orderHtml = read(join(dist, 'order/index.html'));
-const homeHtml = read(join(dist, 'index.html'));
+const homeHtml = read(join(dist, 'of/intelligence.html'));
 check('while checkout is off, no page offers a priced "Pre-order · $" button', checkoutOpen || ![orderHtml, homeHtml].some((h) => /Pre-order · \$/.test(h)));
 check('while checkout is off, pre-order buttons lead to the waiting list, never to /order itself', checkoutOpen || (/id="kw-dock-cta"/.test(homeHtml) && /href="\/order#waitlist"[^>]*id="kw-dock-cta"/.test(homeHtml) && !/href="\/order"[^>]*(id="kw-dock-cta"|class="kw-btn kw-btn--filled")/.test(homeHtml)));
 check('/order has the waiting-list form posting to /api/waitlist', /id="waitlist"/.test(orderHtml) && /action="\/api\/waitlist"/.test(orderHtml) && /name="company"/.test(orderHtml));
@@ -168,6 +168,15 @@ check('robots.txt keeps /api/ disallowed and the agent API allowed', /Disallow: 
 const sitemaps = files.filter((f) => /sitemap.*\.xml$/.test(f)).map(read).join('\n');
 check('sitemap lists /agents and no gated /full pages', /knowware\.systems\/agents\//.test(sitemaps) && !/\/read\/[0-9x]+\/full/.test(sitemaps));
 check('/.well-known/security.txt is present', existsSync(join(dist, '.well-known/security.txt')));
+
+// 7b. The landing page's address: https://knowware.systems/of/intelligence, with no trailing slash.
+// "/" redirects to it; the file is flat so Cloudflare Pages serves it without sending visitors to /of/intelligence/.
+const homeFlat = join(dist, 'of/intelligence.html');
+check('landing page is served as of/intelligence.html (no trailing-slash redirect)', existsSync(homeFlat) && !existsSync(join(dist, 'of/intelligence/index.html')));
+check('landing page canonical and og:url are https://knowware.systems/of/intelligence', existsSync(homeFlat) && /rel="canonical" href="https:\/\/knowware\.systems\/of\/intelligence"/.test(read(homeFlat)) && /property="og:url" content="https:\/\/knowware\.systems\/of\/intelligence"/.test(read(homeFlat)));
+check('landing page is indexable', existsSync(homeFlat) && !/name="robots" content="noindex/.test(read(homeFlat)));
+check('/ redirects to /of/intelligence (302 in _redirects, meta-refresh page as fallback)', /^\/ \/of\/intelligence 302$/m.test(read(join(dist, '_redirects'))) && /url=\/of\/intelligence/.test(read(join(dist, 'index.html'))) && /name="robots" content="noindex"/.test(read(join(dist, 'index.html'))));
+check('sitemap lists the landing page without a trailing slash, and not the bare root', /<loc>https:\/\/knowware\.systems\/of\/intelligence<\/loc>/.test(sitemaps) && !/<loc>https:\/\/knowware\.systems\/<\/loc>/.test(sitemaps));
 
 // 8. Source rules for the server code (no build needed).
 const src = (p) => read(join(root, p));

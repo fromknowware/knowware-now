@@ -69,7 +69,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Optional',
     '',
-    link('/', 'the home page'),
+    link('/of/intelligence', 'the home page'),
     `- [Sitemap](${SITE_URL}/sitemap-index.xml)`,
     '',
   ].join('\n');
