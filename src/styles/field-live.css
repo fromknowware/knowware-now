@@ -18,19 +18,32 @@
 .kw-live-bar[hidden] { display: none; }
 .kw-live-cell { display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(16px, 3vw, 48px); }
 .kw-live-hint { flex: 1; color: var(--sub); }
-.kw-live-err { gap: 10px; border-left: 1px solid var(--rule); color: var(--sub); }
-.kw-live-err b, .kw-cmp-read b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.kw-live-err b { min-width: 3ch; }
+.kw-cmp-read b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .kw-live-btn {
   border: 0; border-left: 1px solid var(--rule); background: var(--bg); color: var(--ink);
   font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; justify-content: center;
 }
 .kw-live-btn:hover { background: var(--accent-soft); }
 .kw-live-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: -4px; }
-.kw-live-btn[data-feedback] { min-width: 17ch; }
-.kw-live-btn[aria-pressed='false'] { background: var(--ink); color: var(--bg); }
 @media (max-width: 600px) {
-  .kw-live-hint, .kw-live-err { flex: 1 1 50%; border-left: 0; }
-  .kw-live-err { justify-content: flex-end; }
+  .kw-live-hint { flex: 1 1 50%; border-left: 0; }
   .kw-live-btn { flex: 1 1 50%; border-top: 1px solid var(--rule); }
+}
+
+/* Cover only: three presses, each added to the last, and a line saying what just happened. */
+.kw-live-steps { display: flex; }
+.kw-live-steps .kw-live-btn { gap: 10px; }
+.kw-live-steps .kw-live-btn:first-child { border-left: 0; }
+.kw-live-steps .kw-live-btn span { color: var(--sub); }
+.kw-live-steps .kw-live-btn.is-reached { background: var(--accent-soft); }
+.kw-live-steps .kw-live-btn[aria-current='step'] { background: var(--ink); color: var(--bg); }
+.kw-live-steps .kw-live-btn[aria-current='step'] span { color: inherit; }
+.kw-live-say {
+  flex: 1 1 320px; margin: 0; border-left: 1px solid var(--rule); padding-block: 8px;
+  font-size: 13px; letter-spacing: 0; text-transform: none;
+}
+@media (max-width: 900px) {
+  .kw-live-steps { flex: 1 1 100%; }
+  .kw-live-steps .kw-live-btn { flex: 1 1 0; border-top: 0; padding-inline: 8px; }
+  .kw-live-say { flex-basis: 100%; border-left: 0; border-top: 1px solid var(--rule); min-height: 56px; }
 }

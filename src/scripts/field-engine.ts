@@ -1,13 +1,17 @@
 // Physics, drawing and pointer input for the disturbable stripe fields. Every field passed in
 // receives the same disturbance, so two of them can be compared fairly.
+//
+// The blue line is the world: what the pattern is for. Pushing the stripes is noise. A field with
+// feedback removes noise; only one that also follows the line notices when the world itself moves.
 
-type Bar = { y: number; h: number; thick: boolean; u: Float32Array; v: Float32Array };
+type Bar = { y: number; h: number; thick: boolean; seen: boolean; u: Float32Array; v: Float32Array };
 type Path = { x0: number; y0: number; x1: number; y1: number; start: number; x: number; y: number };
 
 export interface FieldSpec {
   stage: HTMLElement;          // positioned wrapper of the field and its canvas
   feedback: boolean;
-  onError: (px: number) => void;
+  onError?: (px: number) => void;
+  label?: string;              // written on the blue line
 }
 
 const STEP = 8;        // px between samples along a stripe
@@ -22,6 +26,10 @@ class Unit {
   width = 0;
   height = 0;
   feedback: boolean;
+  follow = true; // false: corrects toward the written shape and never reads the line
+  private w = new Float32Array(0);  // where the world is now, per column
+  private wt = new Float32Array(0); // where it is heading
+  private phase = Math.random() * Math.PI * 2;
   private cols = 0;
   private sigY = 0;
   private reach = 100; // px radius a finger reaches
@@ -64,11 +72,15 @@ class Unit {
     this.reach = clamp(this.width * 0.35, 60, 100);
     this.sigY = this.height * (parseFloat(getComputedStyle(this.field).getPropertyValue('--sig-top')) / 100 || 0.41);
     this.hitAt = new Float64Array(this.cols);
+    this.w = new Float32Array(this.cols);
+    this.wt = new Float32Array(this.cols);
     this.bars = [];
+    // one period beyond each edge, so the pattern can ride a moving world without leaving a gap
     const make = (y: number, h: number, thick: boolean) => {
-      if (y < this.height) this.bars.push({ y, h, thick, u: new Float32Array(this.cols), v: new Float32Array(this.cols) });
+      const seen = y >= 0 && y < this.height;
+      this.bars.push({ y, h, thick, seen, u: new Float32Array(this.cols), v: new Float32Array(this.cols) });
     };
-    for (let p = 0; p < this.height; p += 120) {
+    for (let p = -120; p < this.height + 120; p += 120) {
       for (const o of [0, 12, 24, 36, 48, 60, 108]) make(p + o, 3, false);
       make(p + 72, 36, true);
     }
@@ -84,14 +96,16 @@ class Unit {
       for (let j = from; j <= to; j++) {
         // measured from the stripe's resting place: measuring from where it is now would let
         // neighbouring samples run to opposite sides and tear the stripe
-        const dy = b.y + b.h / 2 - y;
+        const rest = this.follow ? this.w[j] : 0;
+        const dy = b.y + b.h / 2 + rest - y;
         const d = Math.hypot(j * STEP - x, dy);
         if (d >= reach) continue;
         const w = (1 - d / reach) ** 2;
         // away from the finger, fading to nothing at its centre so stripes never tear
         let move = (dy / (Math.abs(dy) + 22)) * w * strength + drift * w * 0.5;
-        if (move * u[j] > 0) move *= Math.max(0, 1 - (u[j] / LIMIT) ** 2); // soft limit
-        u[j] = clamp(u[j] + move, -LIMIT, LIMIT);
+        const off = u[j] - rest;
+        if (move * off > 0) move *= Math.max(0, 1 - (off / LIMIT) ** 2); // soft limit
+        u[j] = rest + clamp(off + move, -LIMIT, LIMIT);
         v[j] = 0;
         this.hitAt[j] = now;
       }
@@ -106,7 +120,14 @@ class Unit {
 
   step(dt: number, now: number) {
     let moving = false;
-    const { cols, feedback } = this;
+    const { cols, feedback, follow, w, wt } = this;
+    const ease = Math.min(1, dt * 7);
+    for (let j = 0; j < cols; j++) {
+      const gap = wt[j] - w[j];
+      if (Math.abs(gap) > 0.2) { w[j] += gap * ease; moving = true; }
+      else w[j] = wt[j];
+    }
+    const rest = (j: number) => (follow ? w[j] : 0);
     for (const b of this.bars) {
       const { u, v } = b;
       // the correction starts at the signal line and travels outward
@@ -114,12 +135,14 @@ class Unit {
       for (let j = 0; j < cols; j++) {
         let g = feedback ? clamp((now - this.hitAt[j] - delay) / 0.15, 0, 1) : 0;
         g = g * g * (3 - 2 * g);
-        const lap = (j > 0 ? u[j - 1] : u[j]) + (j < cols - 1 ? u[j + 1] : u[j]) - 2 * u[j];
-        const a = -STIFFNESS * g * u[j] - (HELD + (DAMPING - HELD) * g) * v[j] + 300 * g * lap;
+        const off = u[j] - rest(j);
+        const left = j > 0 ? u[j - 1] - rest(j - 1) : off;
+        const right = j < cols - 1 ? u[j + 1] - rest(j + 1) : off;
+        const a = -STIFFNESS * g * off - (HELD + (DAMPING - HELD) * g) * v[j] + 300 * g * (left + right - 2 * off);
         v[j] += a * dt;
         u[j] += v[j] * dt;
-        if (Math.abs(v[j]) > 0.4 || (feedback && Math.abs(u[j]) > 0.15)) moving = true;
-        else if (feedback) { u[j] = 0; v[j] = 0; }
+        if (Math.abs(v[j]) > 0.4 || (feedback && Math.abs(u[j] - rest(j)) > 0.15)) moving = true;
+        else if (feedback) { u[j] = rest(j); v[j] = 0; }
       }
     }
     return moving;
@@ -140,42 +163,93 @@ class Unit {
       else band(b, 0, b.h, this.ink);
     }
 
-    // The signal line: it swells where it senses error. Dashed while it senses but does not act.
+    // The signal line is the world. It swells where the stripes disagree with it, and is dashed
+    // when nothing is reading it.
+    const seen = bars.filter((b) => b.seen);
+    const w = this.w;
     let worst = 0;
     const half = new Float32Array(cols);
     for (let j = 0; j < cols; j++) {
       let sum = 0;
-      for (const b of bars) {
-        const m = Math.abs(b.u[j]);
+      for (const b of seen) {
+        const m = Math.abs(b.u[j] - w[j]);
         sum += m;
         if (m > worst) worst = m;
       }
-      half[j] = 2 + Math.min(14, (sum / bars.length) * 0.9) / 2;
+      half[j] = 2 + Math.min(14, (sum / seen.length) * 0.9) / 2;
     }
     const mid = this.sigY + 2;
     const end = Math.min(cols - 1, Math.ceil((width * intro) / STEP));
     ctx.fillStyle = this.signal;
     ctx.save();
-    if (!this.feedback) {
+    if (!this.feedback || !this.follow) {
       ctx.beginPath();
       for (let x = 0; x < width; x += 16) ctx.rect(x, 0, 10, height);
       ctx.clip();
     }
     ctx.beginPath();
-    for (let j = 0; j <= end; j++) ctx.lineTo(j * STEP, mid - half[j]);
-    for (let j = end; j >= 0; j--) ctx.lineTo(j * STEP, mid + half[j]);
+    for (let j = 0; j <= end; j++) ctx.lineTo(j * STEP, mid + w[j] - half[j]);
+    for (let j = end; j >= 0; j--) ctx.lineTo(j * STEP, mid + w[j] + half[j]);
     ctx.fill();
     ctx.restore();
+
+    if (this.spec.label && intro === 1) this.tag(this.spec.label.toUpperCase(), mid, w);
 
     const value = Math.round(worst);
     if (value !== this.shown) {
       this.shown = value;
-      this.spec.onError(value);
+      this.spec.onError?.(value);
     }
   }
 
+  // the name of the blue line, riding on it
+  private tag(text: string, mid: number, w: Float32Array) {
+    const { ctx } = this;
+    ctx.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textBaseline = 'middle';
+    const x = clamp(this.width * 0.03, 16, 48);
+    const box = ctx.measureText(text).width + 16;
+    const y = mid + w[Math.min(this.cols - 1, Math.round((x + box / 2) / STEP))];
+    ctx.fillStyle = this.signal;
+    ctx.fillRect(x, y - 11, box, 22);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(text, x + 8, y + 1);
+  }
+
+  // is anything visibly away from the written shape?
+  bent() {
+    return this.bars.some((b) => b.seen && b.u.some((u) => Math.abs(u) > 6));
+  }
+
+  moved() {
+    return this.wt.some((w) => Math.abs(w) > 1);
+  }
+
   flatten() {
+    this.w.fill(0);
+    this.wt.fill(0);
     for (const b of this.bars) { b.u.fill(0); b.v.fill(0); }
+  }
+
+  // jump straight to the corrected picture (reduced motion)
+  settle() {
+    for (const b of this.bars) {
+      for (let j = 0; j < this.cols; j++) b.u[j] = this.follow ? this.w[j] : 0;
+      b.v.fill(0);
+    }
+  }
+
+  // a new shape for the line to take
+  moveWorld(phase: number, size: number, waves: number, at: number) {
+    for (let j = 0; j < this.cols; j++) {
+      this.wt[j] = size * Math.sin((Math.PI * 2 * waves * j * STEP) / this.width + phase);
+    }
+    if (at) this.w.set(this.wt);
+    this.sense();
+  }
+
+  nextPhase() {
+    return (this.phase += Math.PI * (0.6 + Math.random() * 0.8));
   }
 
   // sense first, then correct
@@ -248,7 +322,7 @@ export function createFields(specs: FieldSpec[], { intro = false } = {}) {
     window.clearTimeout(snapTimer);
     snapTimer = window.setTimeout(() => {
       if (drag) return;
-      units.forEach((f) => f.feedback && f.flatten());
+      units.forEach((f) => f.feedback && f.settle());
       wake();
     }, 700);
   }
@@ -312,6 +386,8 @@ export function createFields(specs: FieldSpec[], { intro = false } = {}) {
 
   units.forEach((f) => f.draw(introAt(performance.now())));
   wake();
+  // redraw once the label's typeface has arrived
+  document.fonts?.ready.then(wake);
 
   return {
     disturb() {
@@ -329,16 +405,27 @@ export function createFields(specs: FieldSpec[], { intro = false } = {}) {
       }
       wake();
     },
-    setFeedback(on: boolean) {
+    setLayer(feedback: boolean, follow: boolean) {
       for (const f of units) {
-        f.feedback = on;
-        if (on) {
+        f.feedback = feedback;
+        f.follow = follow;
+        if (feedback) {
           f.sense();
-          if (reduced.matches) f.flatten();
+          if (reduced.matches) f.settle();
         }
       }
       wake();
     },
+    changeWorld() {
+      const phase = units[0].nextPhase();
+      const size = 24 + Math.random() * 10;
+      const waves = 0.8 + Math.random() * 0.7;
+      units.forEach((f) => f.moveWorld(phase, size, waves, reduced.matches ? 1 : 0));
+      release();
+      wake();
+    },
+    bent: () => units[0].bent(),
+    moved: () => units[0].moved(),
     reset() {
       path = null;
       units.forEach((f) => f.flatten());
