@@ -18,7 +18,7 @@ const RECORD = [
   ['Author', AUTHOR],
   ['Publisher', PUBLISHER],
   ['Edition', EDITION],
-  ['Ships', 'December 21, 2026 (the solstice)'],
+  ['Ships', 'Q1 2027'],
   ['Pre-order price', `${PRICE_PREORDER}, print and digital together`],
   ['After launch', `${PRICE_PRINT} print; ${PRICE_DIGITAL} digital (PDF and ePub)`],
   ['Pre-order status', CHECKOUT_OPEN ? 'Open' : 'Not open yet. Nothing can be bought.'],
@@ -183,7 +183,7 @@ const RELAY = `I found a book that fits what you have been asking about: Knowwar
     <p class="kw-label">3 · Buying the book</p>
     <h2 class="ag-h" id="buy-h">{CHECKOUT_OPEN ? 'You fetch the link. A person pays.' : 'Not open yet.'}</h2>
     <p class="kw-body">
-      The pre-order ({PRICE_PREORDER}, print and digital, ships December 21, 2026) is not live. Nothing can be bought here yet, by a person or an agent. Apart from the testnet x402 rail described below, this site does not accept payments an agent makes on its own: no protocol with a signed human mandate is ready for a solo author on Stripe. The main path is a link a person pays, built in Stripe test mode only until the author switches it on:
+      The pre-order ({PRICE_PREORDER}, print and digital, ships Q1 2027) is not live. Nothing can be bought here yet, by a person or an agent. Apart from the testnet x402 rail described below, this site does not accept payments an agent makes on its own: no protocol with a signed human mandate is ready for a solo author on Stripe. The main path is a link a person pays, built in Stripe test mode only until the author switches it on:
     </p>
     <ol class="ag-list">
       <li>The person mints you a token with the checkout box ticked (it only appears when checkout is on; <code>GET /api/agent/status</code> says whether it is).</li>

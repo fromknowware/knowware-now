@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
     '- Share on a person\'s social accounts. The reader posts about a chapter themselves to unlock chapters 2–9 and the capstone; the posted text is the book\'s words, never attributed to one of the 81 synthesized voices.',
     '',
     'THE BOOK',
-    `- Ships December 21, 2026. Pre-order ${PRICE_PREORDER} (print and digital); later ${PRICE_PRINT} print, ${PRICE_DIGITAL} digital.`,
+    `- Ships Q1 2027. Pre-order ${PRICE_PREORDER} (print and digital); later ${PRICE_PRINT} print, ${PRICE_DIGITAL} digital.`,
     `- Pre-order is ${CHECKOUT_OPEN ? 'open' : 'NOT open yet. Nothing can be bought.'}`,
     ...(CHECKOUT_OPEN ? [] : [`- A person can join the pre-order list themselves at ${SITE_URL}/order#waitlist. Never sign anyone up.`]),
     '',

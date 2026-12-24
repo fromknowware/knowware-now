@@ -94,7 +94,7 @@ export const GET: APIRoute = async () => {
         recorded_per_order: ['principal (the human)', 'agent (name and operator)', 'context note'],
       },
       prices: { preorder: PRICE_PREORDER, print_after_launch: PRICE_PRINT, digital: PRICE_DIGITAL, currency: 'USD' },
-      ships: '2026-12-21',
+      ships: 'Q1 2027',
     },
   };
   return new Response(JSON.stringify(manifest, null, 2) + '\n', {
