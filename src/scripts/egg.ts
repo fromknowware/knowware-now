@@ -1,8 +1,8 @@
 // The way in to the easter egg. This stays tiny: the room itself is only fetched when someone finds it.
-import { PIECES, HINT } from '../lib/ascii.mjs';
+import { PIECES, HEADER, HINT } from '../lib/ascii.mjs';
 
 const piece = PIECES[Math.floor(Math.random() * PIECES.length)];
-console.log(`%c${piece.art}\n\n  ${HINT}`, 'font-family: ui-monospace, Menlo, monospace; line-height: 1.2');
+console.log(`%c${HEADER}\n\n${piece.art}\n\n  ${HINT}`, 'font-family: ui-monospace, Menlo, monospace; line-height: 1.2');
 
 const WORD = 'thirdbody';
 const KONAMI = 'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a';

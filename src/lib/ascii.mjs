@@ -26,7 +26,9 @@ export function block(word) {
 
 const art = (strings) => strings.raw[0].replace(/^\n+|\n+$/g, '');
 
-export const WORDMARK = `${block('KNOWWARE')}\n\n  S Y S T E M S   O F   I N T E L L I G E N C E`;
+export const HEADER = '.:: SYSTEMS OF INTELLIGENCE ::.';
+
+export const WORDMARK = `${block('KNOWWARE')}\n\n        ${HEADER}`;
 
 export const PIECES = [
   { id: 'element', title: 'Knowware as an element in the periodic table', art: art`
@@ -115,5 +117,5 @@ const hash = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)
 export function sourceComment(path) {
   const clean = path.replace(/\/+$/, '') || '/';
   const piece = PIECES[hash(clean) % PIECES.length];
-  return `<!--\n\n${block(sectionFor(clean))}\n\n${piece.art}\n\n  ${MOTTO}\n  ${HINT}\n\n-->`;
+  return `<!--\n\n  ${HEADER}\n\n${block(sectionFor(clean))}\n\n${piece.art}\n\n  ${MOTTO}\n  ${HINT}\n\n-->`;
 }

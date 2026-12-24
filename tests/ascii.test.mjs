@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PIECES, WORDMARK, block, sectionFor, sourceComment } from '../src/lib/ascii.mjs';
+import { HEADER, PIECES, WORDMARK, block, sectionFor, sourceComment } from '../src/lib/ascii.mjs';
 
 const PATHS = ['/', '/of/intelligence', '/the-81', '/read/03', '/contribute', '/method', '/stories/x', '/agents', '/404', '/license'];
 
@@ -15,6 +15,7 @@ test('no header can end the HTML comment early', () => {
   for (const path of PATHS) {
     const comment = sourceComment(path);
     assert.ok(comment.startsWith('<!--') && comment.endsWith('-->'));
+    assert.ok(comment.includes(HEADER));
     assert.doesNotMatch(comment.slice(4, -3), /-->|<!--|--!>/);
   }
   for (const p of PIECES) assert.doesNotMatch(p.art, /-->|<!--|--!>/);
