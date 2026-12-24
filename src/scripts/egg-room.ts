@@ -50,7 +50,7 @@ export function openRoom() {
   const mono = "font-family:'JetBrains Mono',ui-monospace,Menlo,monospace";
   const dialog = el('dialog', `position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;padding:16px;background:#111110;color:#EDEEE4;${mono}`);
   const stage = el('div', 'height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;overflow:hidden;cursor:pointer');
-  const pre = el('pre', `margin:0;${mono};font-size:clamp(8px,2.5vw,16px);line-height:1.2;white-space:pre;text-align:left`);
+  const pre = el('pre', `margin:0;${mono};font-size:clamp(7px,2.3vw,16px);line-height:1.2;white-space:pre;text-align:left`);
   const caption = el('p', 'margin:0;text-align:center;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#b9bab1;max-width:60ch');
   const bar = el('div', 'position:absolute;top:12px;right:12px;display:flex;gap:8px');
   const button = `min-height:44px;padding:0 14px;background:none;color:#EDEEE4;border:1px solid #66675f;cursor:pointer;${mono};font-size:12px`;

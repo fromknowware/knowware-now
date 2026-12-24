@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HEADER, PIECES, WORDMARK, block, sectionFor, sourceComment } from '../src/lib/ascii.mjs';
+import { GLYPHS, HEADER, PIECES, WORDMARK, block, sectionFor, sourceComment } from '../src/lib/ascii.mjs';
 
 const PATHS = ['/', '/of/intelligence', '/the-81', '/read/03', '/contribute', '/method', '/stories/x', '/agents', '/404', '/license'];
 
@@ -28,9 +28,27 @@ test('each section is named, with or without a trailing slash', () => {
   assert.equal(sourceComment('/method/'), sourceComment('/method'));
 });
 
+const SECTION_NAMES = ['KNOWWARE', 'THE 81', 'MANUSCRIPT', 'CONTRIBUTE', 'METHOD', 'STORIES', 'AGENTS', '404'];
+
 test('every letter in the section names has a glyph', () => {
-  for (const word of ['KNOWWARE', 'THE 81', 'MANUSCRIPT', 'CONTRIBUTE', 'METHOD', 'STORIES', 'AGENTS', '404']) {
-    const widths = [...word].map((c) => block(c).length);
-    assert.ok(widths.every((n) => n > 0), word);
+  for (const word of SECTION_NAMES) {
+    for (const c of word) assert.ok(GLYPHS[c], `${word}: no glyph for "${c}"`);
+  }
+});
+
+test('each glyph is five rows of one width', () => {
+  for (const [name, rows] of Object.entries(GLYPHS)) {
+    assert.equal(rows.length, 5, name);
+    assert.equal(new Set(rows.map((r) => r.length)).size, 1, name);
+  }
+});
+
+test('section names fit the same narrow view, long ones stacked in two rows', () => {
+  for (const word of SECTION_NAMES) {
+    const lines = block(word).split('\n');
+    for (const line of lines) assert.ok(line.length <= 64 && /^[\x20-\x7e]*$/.test(line), `${word}: ${line}`);
+    // Nothing may be cut off at the edge: every letter's ink is in the drawing.
+    const ink = (text) => text.replace(/[ _.:|]/g, '').length;
+    assert.ok(ink(block(word)) >= [...word].reduce((n, c) => n + ink(GLYPHS[c].join('')), 0), word);
   }
 });
