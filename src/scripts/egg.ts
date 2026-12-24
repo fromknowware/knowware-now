@@ -4,7 +4,7 @@ import { PIECES, HEADER, HINT } from '../lib/ascii.mjs';
 const piece = PIECES[Math.floor(Math.random() * PIECES.length)];
 console.log(`%c${HEADER}\n\n${piece.art}\n\n  ${HINT}`, 'font-family: ui-monospace, Menlo, monospace; line-height: 1.2');
 
-const WORD = 'thirdbody';
+const WORD = 'knowware';
 const KONAMI = 'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a';
 let typed = '';
 let keys: string[] = [];

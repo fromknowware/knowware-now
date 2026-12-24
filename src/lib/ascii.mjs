@@ -97,7 +97,7 @@ export const PIECES = [
 ];
 
 export const MOTTO = 'This book is not about Knowware. This book IS Knowware.';
-export const HINT = 'psst: type  thirdbody';
+export const HINT = 'psst: type  knowware';
 
 const SECTIONS = [
   ['/the-81', 'THE 81'], ['/read', 'MANUSCRIPT'], ['/contribute', 'CONTRIBUTE'], ['/method', 'METHOD'],
