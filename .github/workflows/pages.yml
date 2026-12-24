@@ -10,6 +10,13 @@ on:
     - cron: '0 13 * * *'
   workflow_dispatch:
 
+# One deploy at a time. Two merges close together each start a run, and without this the older
+# one can finish last and put the previous site back. A newer run waits, and replaces any run
+# already waiting; a deploy in progress is never cut off.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
