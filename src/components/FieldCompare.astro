@@ -1,0 +1,79 @@
+---
+// Two fields given the same disturbance: one has no feedback and stays bent, one corrects itself.
+// Sits on top of the Method page's two columns. Without JS it is not shown at all.
+import Field from './Field.astro';
+import '../styles/field-live.css';
+
+const SIDES = [
+  { feedback: false, label: 'Two-body · no feedback' },
+  { feedback: true, label: 'Three-body · feedback' },
+];
+---
+<div class="kw-cmp" data-field-compare hidden>
+  <div class="kw-cmp-grid">
+    {SIDES.map((s) => (
+      <div class="kw-cmp-side">
+        <div class="kw-live is-live">
+          <div class="kw-live-stage" data-feedback-side={s.feedback ? 'on' : 'off'}>
+            <Field height="240px" sigTop="41%" />
+            <canvas class="kw-live-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <p class="kw-cmp-read mono">
+          <span>{s.label}</span>
+          <span aria-hidden="true">Error <b data-err>000</b></span>
+        </p>
+      </div>
+    ))}
+  </div>
+  <div class="kw-live-bar">
+    <span class="kw-live-cell kw-live-hint">Drag either field · an illustration, not a measurement</span>
+    <button type="button" class="kw-live-cell kw-live-btn" data-disturb>Disturb both</button>
+    <button type="button" class="kw-live-cell kw-live-btn" data-reset>Reset</button>
+    <span class="sr-only" aria-live="polite" data-status></span>
+  </div>
+</div>
+
+<style>
+  .kw-cmp { border: 1px solid var(--ink); border-bottom: 0; }
+  .kw-cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .kw-cmp-side { min-width: 0; }
+  .kw-cmp-side:first-child { border-right: 1px solid var(--ink); }
+  .kw-cmp-read {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+    margin: 0; padding: 12px clamp(10px, 2vw, 32px);
+    border-top: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--sub);
+  }
+  .kw-cmp .kw-live-bar { border-bottom: 0; }
+  @media (max-width: 600px) {
+    .kw-cmp .kw-live-hint { flex-basis: 100%; }
+  }
+</style>
+
+<script>
+  import { createFields } from '../scripts/field-engine';
+
+  document.querySelectorAll<HTMLElement>('[data-field-compare]').forEach((root) => {
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const outs = root.querySelectorAll<HTMLElement>('[data-err]');
+
+    root.hidden = false; // the fields have to be on screen to be measured
+    const fields = createFields(
+      [...root.querySelectorAll<HTMLElement>('.kw-live-stage')].map((stage, i) => ({
+        stage,
+        feedback: stage.dataset.feedbackSide === 'on',
+        onError: (px: number) => { outs[i].textContent = String(px).padStart(3, '0'); },
+      })),
+    );
+
+    root.querySelector('[data-disturb]')!.addEventListener('click', () => {
+      fields.disturb();
+      status.textContent = 'Both disturbed. The one with feedback corrects itself; the other stays bent.';
+    });
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      fields.reset();
+      status.textContent = 'Both fields reset.';
+    });
+  });
+</script>

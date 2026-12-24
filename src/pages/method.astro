@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FieldCompare from '../components/FieldCompare.astro';
 
 const LINEAGE = [
   { year: '1948', name: 'Norbert Wiener',  label: 'Cybernetics',        note: 'Control and communication in the animal and the machine. Feedback loops between human operators and anti-aircraft radar — the first formal model of human-machine coordination.' },
@@ -74,6 +75,7 @@ const THREE_BODY = [
   <!-- 01 · Two bodies vs three bodies -->
   <div class="method-section">
     <div class="method-section-lbl mono">01 · TWO BODIES VS THREE BODIES</div>
+    <FieldCompare />
     <div class="method-compare-grid">
       <div class="method-compare-col">
         <div class="method-compare-tag mono">TWO-BODY SYSTEM</div>
