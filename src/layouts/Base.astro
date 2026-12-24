@@ -6,6 +6,7 @@ import '../styles/kw.css';
 import { SITE_NAME, SITE_TAGLINE, SITE_SUBTITLE, SITE_URL, HOME_PATH, HOME_URL, PUBLISHER, PUBLISHER_DESCRIPTOR, OG_IMAGE, ORDER_HREF, ORDER_CTA, PRICE_SAVING } from '../config';
 import { bookNode } from '../lib/book-jsonld';
 import { markdownHrefFor } from '../lib/markdown-pages.mjs';
+import { sourceComment } from '../lib/ascii.mjs';
 
 interface Props {
   title?: string;
@@ -58,6 +59,7 @@ const current = NAV.find((n) => isActive(n.href));
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <Fragment set:html={sourceComment(path)} />
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
@@ -180,12 +182,13 @@ const current = NAV.find((n) => isActive(n.href));
     <span>Knowware / <a href="/systems-of-intelligence">Systems of Intelligence</a></span>
     <span>MMXXVI · Edition 01</span>
     <span>~350 pp · 09 ch · 81 voices</span>
-    <span>knowware.systems</span>
+    <span data-egg>knowware.systems</span>
   </div>
   <p class="kw-foot-license">Book text and diagrams: CC BY-NC-SA 4.0. <a href="/license">Share this book</a></p>
 </footer>
 
 <script src="../scripts/kw.ts"></script>
+<script src="../scripts/egg.ts"></script>
 
 </body>
 </html>
