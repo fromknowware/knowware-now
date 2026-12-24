@@ -725,47 +725,63 @@ html.kw-dock-off .kw-foot { padding-bottom: calc(clamp(24px,3vw,32px) + env(safe
    Spine bar chart
    ============================================================ */
 .kw-spine-bars {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 2px; align-items: end;
+  display: flex; align-items: flex-end; gap: 2px;
   height: 260px;
   border: 1px solid var(--rule);
   padding: 12px;
   background: var(--paper);
 }
 .kw-spine-bar {
+  flex: 1 1 0; min-width: 0;
   height: calc(var(--h) * 1%);
   background: var(--ink);
-  display: flex; flex-direction: column;
-  justify-content: space-between;
-  padding: 8px; color: var(--paper);
-  transition: background .15s;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 8px 6px; color: var(--paper);
   text-decoration: none; overflow: hidden;
+  transition: flex-grow .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), background .15s;
 }
-.kw-spine-bar:hover { background: var(--accent); }
+.kw-spine-bar:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .kw-spine-ch {
   font: 400 12px/1 "JetBrains Mono", ui-monospace, monospace; color: inherit;
 }
+/* up the spine, wrapping into columns so no title is cut off */
 .kw-spine-title {
-  font-size: 12px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  letter-spacing: -.005em;
-  white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; max-height: 100%;
+  flex: 1 1 0; min-height: 0; overflow: hidden;
+  font-size: 12px; line-height: 1.15; letter-spacing: -.005em;
+  writing-mode: vertical-rl; transform: rotate(180deg);
   color: inherit;
+}
+.kw-spine-meta { display: none; font: 400 12px/1.3 "JetBrains Mono", ui-monospace, monospace; }
+
+/* pulled out: the book comes forward and shows its cover */
+@media (min-width: 601px) {
+  .kw-spine-bar:is(:hover, :focus-visible, .is-open) {
+    flex-grow: 3.4; height: 100%; background: var(--accent); padding: 12px;
+  }
+  .kw-spine-bar:is(:hover, :focus-visible, .is-open) .kw-spine-title {
+    writing-mode: horizontal-tb; transform: none;
+    font: 500 clamp(15px, 1.6vw, 19px)/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.015em;
+    animation: kw-spine-in .25s .12s both;
+  }
+  .kw-spine-bar:is(:hover, :focus-visible, .is-open) .kw-spine-meta {
+    display: block; white-space: nowrap; animation: kw-spine-in .25s .12s both;
+  }
+}
+@keyframes kw-spine-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kw-spine-bar, .kw-spine-title, .kw-spine-meta { transition: none !important; animation: none !important; }
 }
 .kw-spine-caption {
   display: flex; justify-content: space-between; gap: 12px;
   font: 400 12px/1.3 "JetBrains Mono", ui-monospace, monospace;
   color: var(--sub); margin-top: 8px;
 }
-/* Phones: nine 33px-wide columns with rotated, truncated titles become nine 56px rows with the
-   full title; the bar survives as a hairline under each row (width = page count). */
+/* Phones: nine narrow columns become nine 56px rows with the full title and reading time;
+   the bar survives as a hairline under each row (width = reading time). */
 @media (max-width: 600px) {
-  .kw-spine-bars { display: flex; flex-direction: column; align-items: stretch; height: auto; padding: 0; gap: 0; }
+  .kw-spine-bars { flex-direction: column; align-items: stretch; height: auto; padding: 0; gap: 0; }
   .kw-spine-bar {
-    height: auto; min-height: 56px; position: relative;
+    flex: none; height: auto; min-height: 56px; position: relative;
     flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px;
     padding: 10px 14px 16px; background: transparent; color: var(--ink);
     border-bottom: 1px solid var(--rule);
@@ -778,9 +794,11 @@ html.kw-dock-off .kw-foot { padding-bottom: calc(clamp(24px,3vw,32px) + env(safe
   .kw-spine-bar:hover, .kw-spine-bar:focus-visible { background: var(--accent-soft); color: var(--ink); }
   .kw-spine-ch { color: var(--sub); flex-shrink: 0; width: 2.6em; }
   .kw-spine-title {
-    writing-mode: horizontal-tb; transform: none; white-space: normal; max-height: none;
-    font: 500 15px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.01em; overflow: visible;
+    flex: 1; writing-mode: horizontal-tb; transform: none; overflow: visible;
+    font: 500 15px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.01em;
   }
+  .kw-spine-meta { display: block; color: var(--sub); white-space: nowrap; }
+  .kw-spine-go { display: none; }
 }
 
 /* ============================================================

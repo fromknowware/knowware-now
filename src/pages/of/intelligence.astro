@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FieldLive from '../../components/FieldLive.astro';
 import Disclosure from '../../components/Disclosure.astro';
@@ -22,17 +23,23 @@ const inkOf = (c: string) => c.replace('0.88', '0.38');
 // 3 copies for seamless loop
 const marqueeItems = [...DOMAINS, ...DOMAINS, ...DOMAINS];
 
-const SPINE = [
-  { n: '01', title: 'The Coordination Intelligence Revolution', h: 45 },
-  { n: '02', title: 'The Dawn of Systems Intelligence',         h: 82 },
-  { n: '03', title: 'Architecture of Systems Intelligence',     h: 64 },
-  { n: '04', title: 'Systems Intelligence in Action',           h: 46 },
-  { n: '05', title: 'Human–Systems Intelligence Interaction',   h: 83 },
-  { n: '06', title: 'Consciousness as Pattern Recognition',     h: 65 },
-  { n: '07', title: 'Engineering Reality',                      h: 47 },
-  { n: '08', title: 'Beyond Human Intelligence',                h: 84 },
-  { n: '09', title: 'No Way? Know-How',                         h: 66 },
+const TITLES = [
+  { n: '01', title: 'The Coordination Intelligence Revolution' },
+  { n: '02', title: 'The Dawn of Systems Intelligence' },
+  { n: '03', title: 'Architecture of Systems Intelligence' },
+  { n: '04', title: 'Systems Intelligence in Action' },
+  { n: '05', title: 'Human–Systems Intelligence Interaction' },
+  { n: '06', title: 'Consciousness as Pattern Recognition' },
+  { n: '07', title: 'Engineering Reality' },
+  { n: '08', title: 'Beyond Human Intelligence' },
+  { n: '09', title: 'No Way? Know-How' },
 ];
+
+// Each spine is as tall as its chapter is long, in reading minutes (the same figures /read shows).
+const manuscript = await getCollection('manuscript', (e) => e.data.kind === 'full');
+const minutes = Object.fromEntries(manuscript.map((e) => [e.data.n, e.data.readMinutes]));
+const longest = Math.max(...TITLES.map((t) => minutes[Number(t.n)]));
+const SPINE = TITLES.map((t) => ({ ...t, min: minutes[Number(t.n)], h: Math.round((minutes[Number(t.n)] / longest) * 100) }));
 
 const QUOTES = [
   { q: 'A book that reads you while you read it.',                      attr: 'N. Mehta',   role: 'researcher', col: '1 / span 6' },
@@ -144,16 +151,17 @@ const QUOTES = [
           <h2 class="kw-spine-h2">Nine chapters, one capstone.</h2>
           <a href="/read" class="mono kw-spine-read-btn">Read manuscript ↗</a>
         </div>
-        <div class="kw-spine-bars">
+        <div class="kw-spine-bars" data-shelf>
           {SPINE.map((s) => (
             <a href={`/read/${s.n}`} class="kw-spine-bar" style={`--h:${s.h}`}>
               <span class="kw-spine-ch">ch{s.n}</span>
               <span class="kw-spine-title">{s.title}</span>
+              <span class="kw-spine-meta">{s.min} min<span class="kw-spine-go"> · Read →</span></span>
             </a>
           ))}
         </div>
         <div class="kw-spine-caption">
-          <span>Fig. 02 — Page-count by section.</span>
+          <span>Fig. 02 — Reading time by chapter.</span>
           <span>Click any spine to open.</span>
         </div>
       </div>
@@ -296,6 +304,21 @@ const QUOTES = [
   tick();
   apply();
   setInterval(() => { if (!paused) tick(); }, 15000);
+
+  // The spine shelf. A mouse or keyboard pulls a book out by pointing at it; a finger has no
+  // hover, so the first tap pulls it out and the second opens it. Phones get a plain list.
+  const shelf = document.querySelector<HTMLElement>('[data-shelf]');
+  const list = window.matchMedia('(max-width: 600px)');
+  let finger = false;
+  shelf?.addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; });
+  shelf?.addEventListener('click', (e) => {
+    const book = (e.target as HTMLElement).closest('.kw-spine-bar');
+    // detail 0 is a keyboard press: the book is already out from having focus
+    if (!book || !finger || e.detail === 0 || list.matches || book.classList.contains('is-open')) return;
+    e.preventDefault();
+    shelf.querySelectorAll('.is-open').forEach((b) => b.classList.remove('is-open'));
+    book.classList.add('is-open');
+  });
 
   btn?.addEventListener('click', () => {
     paused = !paused;
