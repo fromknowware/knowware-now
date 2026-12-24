@@ -4,15 +4,15 @@ import Field from '../components/Field.astro';
 import { PRICE_PREORDER, PRICE_PRINT, PRICE_DIGITAL, CHECKOUT_OPEN, CONTACT_EMAIL } from '../config';
 
 const DESCRIPTION = CHECKOUT_OPEN
-  ? `Pre-order Knowware: ${PRICE_PREORDER} before the solstice.`
-  : `Pre-orders for Knowware (${PRICE_PREORDER}, print and digital, ships December 21, 2026) are not open yet. Leave an email and we will write to you the day they open.`;
+  ? `Pre-order Knowware: ${PRICE_PREORDER} before it ships.`
+  : `Pre-orders for Knowware (${PRICE_PREORDER}, print and digital, ships Q1 2027) are not open yet. Leave an email and we will write to you the day they open.`;
 ---
 <Base title="Pre-order" description={DESCRIPTION}>
   <section class="kw-section" aria-labelledby="order-h">
     <p class="kw-label">Pre-order</p>
     <h1 class="kw-h2" id="order-h">Pre-orders open soon.</h1>
     <p class="kw-body">
-      Knowware ships on the solstice: December 21, 2026. The pre-order is not open yet, so there is nothing to buy today. Leave your email and we will write to you once, the day it opens.*
+      Knowware ships in Q1 2027. The pre-order is not open yet, so there is nothing to buy today. Leave your email and we will write to you once, the day it opens.*
     </p>
   </section>
 
@@ -48,7 +48,7 @@ const DESCRIPTION = CHECKOUT_OPEN
       <div class="pricing-card">
         <p class="kw-label">At Print</p>
         <p class="pricing-price">{PRICE_PRINT}</p>
-        <p class="pricing-desc kw-body">Full retail price after December 21.</p>
+        <p class="pricing-desc kw-body">Full retail price once the book ships.</p>
       </div>
       <div class="pricing-card">
         <p class="kw-label">Digital Only</p>

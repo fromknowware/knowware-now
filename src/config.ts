@@ -13,8 +13,7 @@ export const PUBLISHER = 'Knowware Institute';
 export const PUBLISHER_DESCRIPTOR = 'Applied Research in Cybernetics';
 export const EDITION = 'Ed. 01 · MMXXVI';
 
-export const DEADLINE = '2026-12-21T23:59:59-05:00';
-export const DEADLINE_LABEL = 'Solstice';
+export const SHIPS = 'Q1 2027';
 
 export const PRICE_PREORDER = '$33';
 export const PRICE_PRINT = '$44.95';

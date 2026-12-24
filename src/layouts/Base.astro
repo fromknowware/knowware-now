@@ -3,7 +3,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import '../styles/kw.css';
-import { SITE_NAME, SITE_TAGLINE, SITE_SUBTITLE, SITE_URL, HOME_PATH, HOME_URL, PUBLISHER, PUBLISHER_DESCRIPTOR, OG_IMAGE, ORDER_HREF, ORDER_CTA, PRICE_SAVING } from '../config';
+import { SITE_NAME, SITE_TAGLINE, SITE_SUBTITLE, SITE_URL, HOME_PATH, HOME_URL, PUBLISHER, PUBLISHER_DESCRIPTOR, OG_IMAGE, ORDER_HREF, ORDER_CTA, PRICE_SAVING, SHIPS } from '../config';
 import { bookNode } from '../lib/book-jsonld';
 import { markdownHrefFor } from '../lib/markdown-pages.mjs';
 import { sourceComment } from '../lib/ascii.mjs';
@@ -122,7 +122,7 @@ const current = NAV.find((n) => isActive(n.href));
 
 <!-- Dock bar -->
 <div id="kw-dock" role="region" aria-label="Pre-order">
-  <span id="kw-dock-countdown"></span>
+  <span id="kw-dock-countdown">{`SHIPS ${SHIPS}`}</span>
   <span id="kw-dock-sep" aria-hidden="true" style="margin: 0 10px">·</span>
   <span id="kw-dock-saving" style="color: rgba(237,238,228,0.72)">{PRICE_SAVING}</span>
   <a href={ORDER_HREF} id="kw-dock-cta">{ORDER_CTA}</a>
