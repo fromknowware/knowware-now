@@ -4,6 +4,10 @@ export const SITE_SUBTITLE = 'for the 21st Century';
 // The book's full title. Page titles, nav and the cover art still use the shorter SITE_NAME / SITE_TAGLINE.
 export const BOOK_TITLE = `${SITE_NAME}: ${SITE_TAGLINE} ${SITE_SUBTITLE}`;
 export const SITE_URL = 'https://knowware.systems';
+// The landing page lives here, with no trailing slash. "/" and the knowware.press root redirect to it
+// (public/_redirects, astro.config.mjs), and integrations/flat-pages.mjs writes the file that serves it.
+export const HOME_PATH = '/of/intelligence';
+export const HOME_URL = `${SITE_URL}${HOME_PATH}`;
 export const AUTHOR = 'Khayyam Wakil';
 export const PUBLISHER = 'Knowware Institute';
 export const PUBLISHER_DESCRIPTOR = 'Applied Research in Cybernetics';

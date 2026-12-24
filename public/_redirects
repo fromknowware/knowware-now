@@ -1,2 +1,6 @@
+# The landing page lives at /of/intelligence. knowware.press/* already 301s to knowware.systems/*,
+# so arrivals from either domain end up there. 302 on purpose: reversible until the address is settled.
+/ /of/intelligence 302
+/index.html /of/intelligence 302
 /feed /feed.xml 301
 /feed/ /feed.xml 301
