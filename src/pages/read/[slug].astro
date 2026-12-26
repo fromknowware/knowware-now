@@ -79,7 +79,7 @@ const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;
   <Field height="96px" sigTop="50%" />
 
   <!-- Diagram — full-bleed dark coordination section -->
-  {chapter.data.diagram && <CausalDiagram diagram={chapter.data.diagram} />}
+  {chapter.data.diagram && <CausalDiagram diagram={chapter.data.diagram} warn={chapter.data.n === 9} />}
 
   <!-- Chapter voices (the capstone has none of its own) -->
   {chapterVoices.length > 0 && (
