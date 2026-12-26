@@ -28,6 +28,7 @@ const KICKERS = {
   '/rules': 'RULES',
   '/colophon': 'COLOPHON',
   '/license': 'LICENSE',
+  '/libraries': 'LIBRARIES',
   '/contribute': 'CONTRIBUTE',
   '/order': 'PRE-ORDER',
   '/read': 'READ',
