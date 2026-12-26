@@ -1,0 +1,280 @@
+---
+// The causal graph with the third body as something the reader adds. Without
+// script it is the finished diagram. With it, the three parts and their loop
+// stand alone until the button brings in the body that lives between them.
+interface Props {
+  diagram: {
+    title: string;
+    nodes: { id: string; label: string; pos: [number, number]; latent?: boolean }[];
+    arcs: { from: string; to: string; label?: string; kind?: "latent" }[];
+  };
+}
+const { diagram } = Astro.props;
+type Pt = [number, number];
+
+// The third body sits in the middle of the other three, and the loop goes round it.
+const layouts = [
+  { key: 'wide', w: 620, h: 296, r: 44, font: 11, sag: 110, mid: [310, 150] as Pt,
+    pos: { '0,1': [80, 200], '1,0': [310, 48], '2,1': [540, 200], '1,2': [310, 170] } as Record<string, Pt> },
+  { key: 'narrow', w: 360, h: 330, r: 48, font: 12, sag: 90, mid: [180, 180] as Pt,
+    pos: { '0,1': [58, 240], '1,0': [180, 52], '2,1': [302, 240], '1,2': [180, 190] } as Record<string, Pt> },
+];
+
+const third = diagram.nodes.find((n) => n.latent)!;
+const name = third.label.replace('\n', ' ');
+
+function draw(l: (typeof layouts)[number]) {
+  const node = (id: string) => diagram.nodes.find((n) => n.id === id)!;
+  const at = (id: string): Pt => l.pos[node(id).pos.join(',')];
+  const links = diagram.arcs.filter((a) => !node(a.from).latent && !node(a.to).latent);
+  const toward = (a: Pt, b: Pt, d: number): Pt => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return [a[0] + ((b[0] - a[0]) / len) * d, a[1] + ((b[1] - a[1]) / len) * d];
+  };
+
+  // The loop: each arc bows away from the middle, so no label is crossed or covered.
+  // Two arcs that run both ways between the same parts share one curve with two heads.
+  const curves = links.filter((a, i) => !links.slice(0, i).some((b) => b.from === a.to && b.to === a.from));
+  const arcs = curves.map((arc) => {
+    const back = links.find((b) => b.from === arc.to && b.to === arc.from);
+    const p0 = at(arc.from), p1 = at(arc.to);
+    const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+    const m: Pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+    const len = Math.hypot(dx, dy);
+    let n: Pt = [-dy / len, dx / len];
+    if (n[0] * (m[0] - l.mid[0]) + n[1] * (m[1] - l.mid[1]) < 0) n = [-n[0], -n[1]];
+    const under = p0[1] === p1[1];
+    const off = under ? l.sag : 44;
+    const c: Pt = [m[0] + n[0] * off, m[1] + n[1] * off];
+    const s = toward(p0, c, l.r + (back ? 8 : 4)), e = toward(p1, c, l.r + 8);
+    const apex: Pt = [(s[0] + 2 * c[0] + e[0]) / 4, (s[1] + 2 * c[1] + e[1]) / 4];
+    const gap = under ? 19 : 12;
+    // With two verbs on one curve, a small arrow says which way each one runs.
+    const way = (x: number, y: number) => (x > 0 ? (y > 0 ? '\u2198' : '\u2197') : y > 0 ? '\u2199' : '\u2196');
+    const lines = back
+      ? [`${arc.label} ${way(dx, dy)}`, `${way(-dx, -dy)} ${back.label}`]
+      : !arc.label ? [] : l.key === 'narrow' ? arc.label.replace(' / ', ' /\n').split('\n') : [arc.label];
+    return {
+      from: arc.from,
+      to: arc.to,
+      both: Boolean(back),
+      unsure: arc.kind === 'latent',
+      lines,
+      d: `M ${s[0]} ${s[1]} Q ${c[0]} ${c[1]} ${e[0]} ${e[1]}`,
+      tx: apex[0] + n[0] * gap,
+      ty: apex[1] + n[1] * gap,
+      anchor: Math.abs(n[0]) < 0.3 ? 'middle' : n[0] < 0 ? 'end' : 'start',
+    };
+  });
+
+  // The order the pulse travels in: follow each arc from where the last one ended,
+  // without turning straight back when there is another way on.
+  const left = [...links];
+  const legs: [number, number, string][] = [];
+  let here = left[0].from, before = '';
+  while (left.length) {
+    const onward = left.filter((a) => a.from === here);
+    const next = onward.find((a) => a.to !== before) ?? onward[0] ?? left[0];
+    left.splice(left.indexOf(next), 1);
+    const i = arcs.findIndex((a) => (a.from === next.from && a.to === next.to) || (a.both && a.from === next.to && a.to === next.from));
+    legs.push([i, arcs[i].from === next.from ? 0 : 1, next.to]);
+    before = next.from;
+    here = next.to;
+  }
+
+  // The threads run out from the third body to each part.
+  const threads = diagram.arcs.filter((a) => node(a.to).latent && !node(a.from).latent).map((arc) => {
+    const from = at(arc.to), to = at(arc.from);
+    const s = toward(from, to, l.r + 2), e = toward(to, from, l.r + 2);
+    return { node: arc.from, d: `M ${s[0]} ${s[1]} L ${e[0]} ${e[1]}` };
+  });
+
+  return { arcs, legs, threads, nodes: diagram.nodes.map((n) => ({ ...n, at: l.pos[n.pos.join(',')] })) };
+}
+---
+<div class="tb" data-third={name}>
+  <div class="tb-bar">
+    <p class="mono tb-title">CAUSAL GRAPH · {diagram.title.toUpperCase()}</p>
+    <button type="button" class="mono tb-btn" hidden>Add the third body</button>
+  </div>
+  <p class="sr-only" role="status" data-say></p>
+
+  {layouts.map((l) => {
+    const g = draw(l);
+    return (
+      <svg class={`tb-svg tb-${l.key}`} viewBox={`0 0 ${l.w} ${l.h}`} width="100%" aria-hidden="true" font-size={l.font} data-legs={JSON.stringify(g.legs)}>
+        <defs>
+          <marker id={`tb-arr-${l.key}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
+            <path d="M0,0 L6,3 L0,6 Z" class="tb-head" />
+          </marker>
+        </defs>
+        {g.threads.map((t) => <path class="tb-thread" d={t.d} data-node={t.node} />)}
+        {g.arcs.map((a) => (
+          <g>
+            <path class={a.unsure ? 'tb-arc tb-unsure' : 'tb-arc'} d={a.d} marker-end={`url(#tb-arr-${l.key})`} marker-start={a.both ? `url(#tb-arr-${l.key})` : undefined} />
+            {a.lines.map((line, i) => (
+              <text class="tb-verb" font-size={a.both && l.key === 'narrow' ? l.font - 1 : undefined} x={a.tx} y={a.ty + (i - (a.lines.length - 1) / 2) * (l.font + 4)} text-anchor={a.anchor} dominant-baseline="middle">{line}</text>
+            ))}
+          </g>
+        ))}
+        {g.nodes.map((n) => {
+          const lines = n.label.split('\n');
+          // A long word is set a little smaller, so it stays inside its circle.
+          const size = Math.min(l.font, (2 * l.r - 6) / (Math.max(...lines.map((s) => s.length)) * 0.6));
+          const body = (
+            <Fragment>
+              <circle cx={n.at[0]} cy={n.at[1]} r={l.r} />
+              {lines.map((line, i) => (
+                <text x={n.at[0]} y={n.at[1] + (i - (lines.length - 1) / 2) * (l.font + 3)} text-anchor="middle" dominant-baseline="middle">{line}</text>
+              ))}
+            </Fragment>
+          );
+          return n.latent
+            ? <g class="tb-third" font-size={size}><g class="tb-beat" style={`transform-origin:${n.at[0]}px ${n.at[1]}px`}>{body}</g></g>
+            : <g class="tb-node" font-size={size}>{body}</g>;
+        })}
+        <circle class="tb-dot tb-run" r="5" />
+        <circle class="tb-dot tb-feed" r="3.5" />
+      </svg>
+    );
+  })}
+</div>
+
+<script>
+  // One pulse goes round the loop. Each time it reaches a part, that part passes
+  // something in to the third body, which answers.
+  const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+  const LEG = 1100;
+
+  document.querySelectorAll<HTMLElement>('[data-third]').forEach((box) => {
+    const btn = box.querySelector('button')!;
+    const say = box.querySelector('[data-say]')!;
+    const section = box.closest('.ch-diag-section')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const phone = matchMedia('(max-width: 640px)');
+    let on = false, seen = true, raf = 0, wait = 0, t = 0, last = 0;
+
+    const parts = () => {
+      const svg = box.querySelector(phone.matches ? '.tb-narrow' : '.tb-wide')!;
+      return {
+        run: svg.querySelector<SVGCircleElement>('.tb-run')!,
+        feed: svg.querySelector<SVGCircleElement>('.tb-feed')!,
+        beat: svg.querySelector<SVGGElement>('.tb-beat')!,
+        arcs: [...svg.querySelectorAll<SVGPathElement>('.tb-arc')],
+        legs: JSON.parse((svg as SVGElement).dataset.legs!) as [number, number, string][],
+        threads: new Map([...svg.querySelectorAll<SVGPathElement>('.tb-thread')].map((p) => [p.dataset.node, p])),
+      };
+    };
+    let p = parts();
+
+    const put = (dot: SVGCircleElement, path: SVGPathElement, u: number) => {
+      const at = path.getPointAtLength(path.getTotalLength() * u);
+      dot.setAttribute('cx', String(at.x));
+      dot.setAttribute('cy', String(at.y));
+      dot.style.opacity = '1';
+    };
+    const rest = () => {
+      p.run.style.opacity = p.feed.style.opacity = '0';
+      p.beat.style.transform = '';
+    };
+
+    const frame = (now: number) => {
+      t += Math.min(now - (last || now), 50);
+      last = now;
+      const leg = Math.floor(t / LEG);
+      const u = (t % LEG) / LEG;
+      const [arc, backwards] = p.legs[leg % p.legs.length];
+      put(p.run, p.arcs[arc], backwards ? 1 - ease(u) : ease(u));
+      const thread = leg ? p.threads.get(p.legs[(leg - 1) % p.legs.length][2]) : undefined;
+      let swell = 0;
+      if (thread && u < 0.55) put(p.feed, thread, 1 - ease(u / 0.55));
+      else {
+        p.feed.style.opacity = '0';
+        if (thread && u < 0.9) swell = Math.sin(((u - 0.55) / 0.35) * Math.PI);
+      }
+      p.beat.style.transform = swell ? `scale(${1 + 0.07 * swell})` : '';
+      raf = requestAnimationFrame(frame);
+    };
+
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
+    const play = () => { if (on && seen && !still.matches && !raf && !wait) raf = requestAnimationFrame(frame); };
+
+    const set = (next: boolean) => {
+      on = next;
+      box.classList.toggle('is-on', on);
+      section.classList.toggle('tb-on', on);
+      btn.textContent = on ? 'Take it out' : 'Add the third body';
+      say.textContent = `${box.dataset.third} ${on ? 'added' : 'taken out'}.`;
+      clearTimeout(wait);
+      wait = 0;
+      halt();
+      rest();
+      t = 0;
+      if (on) wait = window.setTimeout(() => { wait = 0; play(); }, 800);
+    };
+
+    box.querySelectorAll<SVGPathElement>('.tb-thread').forEach((path) => {
+      // A hidden drawing has no length to measure, so take it from the ends.
+      const [, x1, y1, x2, y2] = path.getAttribute('d')!.split(/[^\d.-]+/).map(Number);
+      path.style.setProperty('--len', String(Math.hypot(x2 - x1, y2 - y1)));
+    });
+    box.classList.add('is-live');
+    btn.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-ready')));
+
+    btn.addEventListener('click', () => set(!on));
+    phone.addEventListener('change', () => { halt(); rest(); p = parts(); play(); });
+    still.addEventListener('change', () => { halt(); rest(); play(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else halt(); }).observe(box);
+  });
+</script>
+
+<style>
+.tb { border-top: 1px solid var(--band-rule); padding-top: 18px; }
+.tb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 44px; }
+.tb-title { font-size: 11px; letter-spacing: 0.04em; color: var(--band-mute); margin: 0; }
+.tb-btn {
+  min-height: 44px; padding: 0 18px; cursor: pointer;
+  font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--band-ink); background: transparent; border: 1px solid var(--band-ink);
+}
+.tb-btn:hover { color: var(--band-bg); background: var(--band-ink); }
+.tb-btn:focus-visible { outline: 2px solid var(--band-ink); outline-offset: 3px; }
+.tb-btn[hidden] { display: none; }
+
+.tb-svg { display: block; margin: 0 auto; overflow: visible; font-family: "JetBrains Mono", monospace; }
+.tb-wide { max-width: 800px; }
+.tb-narrow { display: none; max-width: 420px; }
+@media (max-width: 640px) {
+  .tb-wide { display: none; }
+  .tb-narrow { display: block; }
+}
+
+.tb-arc { fill: none; stroke: oklch(0.80 0.05 250); stroke-width: 1.5; }
+.tb-unsure { stroke-dasharray: 4 3; }
+.tb-head { fill: oklch(0.80 0.05 250); }
+.tb-verb { fill: oklch(0.74 0.07 250); }
+.tb-node circle { fill: oklch(0.20 0.05 250); stroke: oklch(0.75 0.07 250); stroke-width: 1.5; }
+.tb-node text { fill: oklch(0.94 0.02 250); }
+.tb-thread { fill: none; stroke: oklch(0.66 0.08 250); stroke-width: 1; stroke-dasharray: 4 3; }
+.tb-third circle { fill: oklch(0.16 0.04 250); stroke: oklch(0.60 0.08 250); stroke-width: 1; stroke-dasharray: 4 3; }
+.tb-third text { fill: oklch(0.78 0.07 250); }
+.tb-dot { fill: var(--band-accent); opacity: 0; }
+.tb-feed { fill: var(--tb-tone); }
+
+/* Scripted: the body and its threads wait for the button. */
+.tb.is-live .tb-third { opacity: 0; transform: scale(0.6); transform-box: fill-box; transform-origin: center; }
+.tb.is-live .tb-thread { opacity: 0; stroke-width: 1.5; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.tb.is-live.is-on .tb-third { opacity: 1; transform: none; }
+.tb.is-live.is-on .tb-thread { opacity: 1; stroke-dashoffset: 0; }
+.tb.is-live.is-on .tb-third circle { fill: var(--tb-tone); stroke: var(--tb-tone); stroke-dasharray: none; }
+.tb.is-live.is-on .tb-thread { stroke: var(--tb-tone); }
+.tb.is-live.is-on .tb-third text { fill: var(--band-bg); font-weight: 600; }
+.tb.is-ready .tb-third { transition: opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1); }
+.tb.is-ready .tb-thread { transition: stroke-dashoffset .45s ease, opacity .1s linear .45s; }
+.tb.is-ready.is-on .tb-thread { transition: stroke-dashoffset .55s cubic-bezier(.22,1,.36,1) .3s, opacity 0s linear .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tb.is-ready .tb-third, .tb.is-ready .tb-thread, .tb.is-ready.is-on .tb-thread { transition: none; }
+}
+</style>
