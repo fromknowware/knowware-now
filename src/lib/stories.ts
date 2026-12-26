@@ -110,7 +110,13 @@ let announced = false;
  */
 export async function getPublishedStories(): Promise<Story[]> {
   const today = releaseDate();
-  const live = (await getCollection('stories')).filter((s) => !s.data.draft);
+  // STORIES_PREVIEW_DRAFTS=1 shows draft entries too, for a local preview build only. The deploy
+  // workflows never set it, and it refuses to run on CI so a draft cannot ship by accident.
+  const previewDrafts = process.env.STORIES_PREVIEW_DRAFTS === '1';
+  if (previewDrafts && (process.env.CI || process.env.GITHUB_ACTIONS || process.env.CF_PAGES)) {
+    throw new Error('STORIES_PREVIEW_DRAFTS is for local previews only; unset it on CI');
+  }
+  const live = (await getCollection('stories')).filter((s) => previewDrafts || !s.data.draft);
   const all = live.filter((s) => s.data.added <= today);
   if (!announced) {
     announced = true;

@@ -45,7 +45,12 @@ caveats travel with the link. Cards live at `/stories/cards/<slug>.png`.
 Every story also gets a branded animated GIF (`/stories/gifs/<slug>.gif`, 640x616, a 12 second
 loop) and a matching still frame (`/stories/gifs/still/<slug>.png`). They are rendered at build
 from the same scene code as the page diagram (`src/scripts/story-motion.ts`, drawn with
-`@napi-rs/canvas`, encoded with `gifenc`), so a new story gets one without extra work. Each
+`@napi-rs/canvas`, encoded with `gifenc`), so a new story gets one without extra work. A new story
+falls back to a generic scene (two systems passing signals, a dashed ring for the missing layer)
+until it gets its own: add a drawing function keyed by the story's slug to `SCENES` in
+`src/scripts/story-motion.ts`, an optional still-frame phase to `STILL_PHASE`, and a matching
+text description to `DESCRIPTIONS` in `src/components/StoryMotion.astro` (the diagram's alt text).
+Numbers drawn in a scene must come from the entry itself. Each
 frame carries the Knowware mark, the headline, the evidence grade, any SIMULATION or ALLEGED
 flag, the diagram caption ("Not a recording" and so on) and the story's own link
 (`knowware.systems/stories/<slug>`), so the caveats and the source travel with it. The same link,
@@ -72,6 +77,8 @@ any other entry, but leaves it out of the index, its page, its card, the feed, t
   already committed and merged to `main`.
 - The deploy log lists what is held: `stories: 1 scheduled, not released yet: <slug> (<date>)`.
 - To preview a release before its day: `STORIES_TODAY=2026-12-01 npx astro build`.
+- To preview draft entries locally (pages, diagrams, GIFs and cards): `STORIES_PREVIEW_DRAFTS=1 npx astro build --outDir .cache/dist-preview`,
+  then serve that folder. The switch refuses to run on CI, so drafts cannot reach a deploy.
 - The repository is public, so a scheduled entry can be read on GitHub before it goes live.
   Keep anything that must stay quiet out of `main` until its day.
 - GitHub can pause scheduled workflows on a repository with no activity for 60 days. If a

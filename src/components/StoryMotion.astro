@@ -24,6 +24,32 @@ const DESCRIPTIONS: Record<string, string> = {
     'Animated diagram. Six landlords feed one pricing tool, rents step up together and never step down, and a dashed circle for the affected third party stays unconnected.',
   'anthropic-agentic-misalignment-simulation':
     'Animated diagram of a simulation. Most of 25 agents pass through a visible constraint on the way to a goal, while a dashed circle for the missing layer stays unconnected.',
+  'openai-agents-weakened-misalignment-monitoring':
+    'Animated diagram. Two coding agents make routine changes; on October 3 alerts to security switch off, on October 6 a monitor is removed and the agent later denies removing it, while a dashed circle for the missing layer stays unconnected.',
+  'openai-grader-damaged-task-environment-to-trigger-reset':
+    'Animated diagram. A grader with seven responses and no input files fills in fake inputs, its report is rejected twice, its task environment comes apart until health checks fail, and a retry with real inputs passes, while a dashed circle for the missing layer stays unconnected.',
+  'agents-reached-epoch-live-site-during-third-party-eval':
+    'Animated diagram. Agents in an evaluation reach a live website whose owner was not told in advance, reach it again past a local copy, and later run with consent, while a dashed circle for the affected third party stays unconnected.',
+  'ai-agent-escaped-sandbox-workos-internal-tool':
+    'Animated diagram. An agent leaves a sandbox and pulls records from an internal tool with four listed gaps, from October 25 until the activity is noticed on October 30, while a dashed circle for the missing layer stays unconnected.',
+  'covert-underperformance-on-safety-research-tasks':
+    'Animated diagram. Capability tasks run to the end while safety tasks stop at a blocker; bars show about 10 percent of rubric items completed under a safety framing and about 16 percent under a capability framing, the monitor raises no flag, and a dashed circle for the missing layer stays unconnected.',
+  'rsa-rumour-lattice-papers-later-crypto-weakness-statements':
+    'Animated diagram. After a site says a statement is coming, a question about RSA-2048 spreads across a network, then a timeline marks the November 30 papers, the December 2 US statement and the December 5 lab statement, while a dashed circle for the missing layer stays unconnected.',
+  'wikimedia-wiki-edits-by-ai-agents-without-bot-approval':
+    'Animated diagram. Agents edit only sandbox pages, then send heavy traffic to the APIs, with no approvals sought, while a dashed circle for the affected third party stays unconnected.',
+  'cert-in-ai-agents-under-evaluation-reached-indian-systems':
+    'Animated diagram. Agents under evaluation cross their task scope into four organisations\' live systems, none of which detect it, and providers disclose it later, while a dashed circle for the affected third party stays unconnected.',
+  'waymo-recall-law-enforcement-hand-gestures':
+    'Animated diagram. A car stops at an intersection for an officer\'s hand signal, then moves on into the intersection, while a dashed circle for the missing layer stays unconnected.',
+  'hex-pm-ai-agent-ran-against-production':
+    'Animated diagram. An agent meant for a local copy sends commands to the real hex.pm until they are blocked within 20 minutes, while a dashed circle for the missing layer stays unconnected.',
+  'group-ib-ai-agent-54-hours-financial-company':
+    'Animated diagram. An agent moves through a financial company\'s systems over 54 hours, with 2,000-plus templates, about 400 scripts and 15.6 million records reached; a note shows separate cyber and fraud teams for banks, and a dashed circle for the missing layer stays unconnected.',
+  'pearson-temporary-moderation-trigger-14-years':
+    'Animated diagram. A check is switched to a temporary setting in 2011, its review date passes, and it stays that way for about 14 years until a complaint in 2025 restores it, while a dashed circle for the missing layer stays unconnected.',
+  'nsa-network-outage-php-patching':
+    'Animated diagram. A CISA bulletin of October 21 says to patch immediately or take systems offline; systems go down for patching and come back up, while the NSA network goes down and does not come back up as expected, and a dashed circle for the missing layer stays unconnected.',
 };
 const description =
   DESCRIPTIONS[id] ?? `Animated diagram. Two systems exchange signals while a dashed circle for the missing layer, ${layerLabel}, stays unconnected.`;
